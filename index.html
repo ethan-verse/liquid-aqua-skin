@@ -8409,7 +8409,7 @@ function syncWeightBlock(){
   setText(tx,mode==='none'?t('rdNoScale'):(warn?t('noWeightStop'):name));
   if(dot) dot.className='rd-dot'+(on?' up':'');
   if(cn){cn.hidden=false;cn.classList.toggle('scale-on',on);cn.setAttribute('aria-checked',String(on));cn.setAttribute('aria-label',t(on?'espScaleDisconnect':'espScaleConnect'));cn.title=name||t('rdNoScale');cn.disabled=!!_connBusy||pouring();}
-  if(row) row.classList.toggle('ws-none',mode==='none');
+  if(row){row.classList.toggle('ws-none',mode==='none');row.classList.toggle('scale-connected',on);}
   return mode; }
 function weightTap(){
   if(!state.scaleConnected){ openConnModal(); return; }
@@ -14112,9 +14112,19 @@ function afcCheckShotChange(shot){
   }
   return read();
 }
+function afcAutoActive(s,title){
+  if(!s||!s.plugin) return false;
+  if(afcIsV2(s)){
+    if(!s.enabled||!s.calibrationWritesAllowed||s.held||!((s.target&&s.target.serial)||s.expectedSerial)) return false;
+    if(s.profile&&s.profile.title===title) return s.profile.mode==='auto';
+    var m=afcV2Machine(s),v=m&&m.overrides&&m.overrides['t:'+title];
+    return !(typeof v==='number'&&v>0);
+  }
+  return !!(s.plugin.enabled&&!s.plugin.dryRun&&s.profile&&s.profile.activeTitle===title);
+}
 function afcLineHtml(s,title){
-  if(!s||!s.plugin) return '';
-  if(afcIsV2(s)){ var l=afcV2Line(s,title); return afcRowHtml(l.cur?'×'+(+l.cur).toFixed(3):'',l.tag,l.note); }
+  if(!s||!s.plugin) return afcRowHtml('','',t('afcOff'),false);
+  if(afcIsV2(s)){ var l=afcV2Line(s,title); return afcRowHtml(l.cur?'×'+(+l.cur).toFixed(3):'',l.tag,l.note,afcAutoActive(s,title)); }
   var m=s.machine||{}, cal=m.calibration||{}, dec=(s.evaluation&&s.evaluation.lastDecision)||null;
   var active=!!title&&s.profile&&s.profile.activeTitle===title;
   var cur=(active&&m.currentMultiplier>0)?'\u00d7'+(+m.currentMultiplier).toFixed(3):'';
@@ -14126,12 +14136,12 @@ function afcLineHtml(s,title){
   else if(dec&&dec.reason) note=afcWhy(dec.reason);
   else note=t('afcNone');
   var tag=!s.plugin.enabled?t('afcTagOff'):!active?'':s.plugin.dryRun?t('afcTagDry'):cal.ownsCurrentMultiplier?t('afcTagOwn'):t('afcTagHeld');
-  return afcRowHtml(cur,tag,note); }
-function afcRowHtml(cur,tag,note){
+  return afcRowHtml(cur,tag,note,afcAutoActive(s,title)); }
+function afcRowHtml(cur,tag,note,autoActive){
   return '<span>'+escapeHtml(t('afcTitle'))+'</span>'
     +'<button type="button" class="ep-calbtn" title="'+escapeAttr(note)+'" aria-label="'+escapeAttr(t('afcOpen')+': '+note)+'"'
     +' onclick="afcOpen()">'
-    +'<b>'+(cur||'\u2014')+'</b>'+(tag?'<small>'+escapeHtml(tag)+'</small>':'')+'<i>\u203a</i></button>'; }
+    +'<span class="afc-state-light'+(autoActive?' on':'')+'" aria-hidden="true"></span><b>'+(cur||'\u2014')+'</b>'+(tag?'<small>'+escapeHtml(tag)+'</small>':'')+'<i>\u203a</i></button>'; }
 function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'); }
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];

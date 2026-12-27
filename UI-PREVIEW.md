@@ -108,8 +108,9 @@ no horizontal overflow, dialogs, steppers and simulated timer checked in Chromiu
 
 Branch: `feat/retro-gauge-lighting`, based on `1.261.1-zh.8`.
 Only the lighting treatment of the existing pressure/flow dial faces changes:
-two static lower tungsten pools, a darker upper edge, warm readable numerals
-and tick marks, and a subtle non-interactive glass reflection. Geometry, scales,
+two static lower tungsten pools and a subtle non-interactive glass reflection.
+Light mode retains its ivory base and dark readable labels; night mode keeps
+the darker upper edge and warm white numerals. Geometry, scales,
 machine data and pointer movement remain unchanged. Main and monitor views use
 the same lighting; both themes are covered. No audio or animation is added.
 The no-effects preference removes the glass reflection and inset shadows.
@@ -123,3 +124,17 @@ Validation: required i18n/yield/sleep checks, 98 light/dark page states and
 the main/monitor lighting checks pass. The legacy component preview font-load
 check now explicitly loads digit glyphs (`18`); its old default space did not
 match the numeric-only font's unicode range. Font files and rendering unchanged.
+
+User refinement (unreleased): light dial backgrounds stay ivory with only
+warm illumination. The scale control is a 32px recessed circle with an inset
+red/green lens, and shows the connected scale name above its weight. Header
+device lenses gain recessed sockets and the segmented battery shrinks to
+46×25px. The profile auto-calibration multiplier gains a recessed status lens:
+green only for enabled automatic mode with writes allowed; red for manual,
+disabled, held/paused or unavailable plugin states. The indicator is read-only
+and does not alter calibration values. No release or tablet update performed.
+
+Validation: 44 light/dark ESP UI checks at 1280/820px, scale connect/disconnect
+preference/guard checks, required i18n/yield/sleep checks, AFC notice checks and
+light/dark main/monitor preview checks (including automatic/manual/held/off
+status lenses). All gateway calls were mocked; no hardware tests claimed.

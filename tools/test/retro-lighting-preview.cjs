@@ -35,7 +35,21 @@ for(const theme of ['dark','light']){
  await p.screenshot({path:path.join(out,theme+'-main.png'),fullPage:true});
  const info=await p.locator('.live .gauge').first().evaluate(e=>({background:getComputedStyle(e).backgroundImage,glass:getComputedStyle(e,'::after').pointerEvents,value:e.innerText}));
  if(!info.background.includes('radial-gradient')||info.glass!=='none'||!info.value.includes('6.4'))throw Error(JSON.stringify(info));
- console.log(theme,info.value);
+ await p.evaluate(()=>{
+ const cn=document.getElementById('wsConnect'),nm=document.getElementById('wsName');
+ const c=getComputedStyle(cn);if(c.width!==c.height||!c.boxShadow.includes('inset'))throw Error('Scale control relief');
+ if(getComputedStyle(nm).display==='none'||!nm.textContent.includes('BM-ESP'))throw Error('Scale name missing');
+ const s={plugin:{},enabled:true,machines:{'s:preview':{programs:{},overrides:{}}},target:{serial:'preview'},calibrationWritesAllowed:true,profile:{title:'甜甜萃',mode:'auto'}};
+ if(!afcLineHtml(s,'甜甜萃').includes('afc-state-light on'))throw Error('Auto green missing');
+ for(const patch of [{enabled:false},{calibrationWritesAllowed:false},{held:{reason:'paused'}},{profile:{title:'甜甜萃',mode:'manual'}}]){
+  if(afcLineHtml(Object.assign({},s,patch),'甜甜萃').includes('afc-state-light on'))throw Error('Inactive auto shows green');
+ }
+ if(afcLineHtml(null,'甜甜萃').includes('afc-state-light on'))throw Error('Absent plugin shows green');
+ state.scaleConnected=false;updateScaleUI();
+ if(cn.getAttribute('aria-checked')!=='false'||getComputedStyle(nm).display!=='none')throw Error('Disconnected state');
+ state.scaleConnected=true;updateScaleUI();
+});
+console.log(theme,info.value);
  await p.evaluate(()=>{openMonitor(false);applyGauges('monPressure','monFlow');});await p.waitForTimeout(500);
  await p.screenshot({path:path.join(out,theme+'-monitor.png')});
  const monitor=await p.locator('#monPage .mon-gauge.dial').first().evaluate(e=>getComputedStyle(e).backgroundImage);
