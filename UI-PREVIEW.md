@@ -104,3 +104,22 @@ device image switch, settings/history/bean dialogs and timed brew simulation.
 Buttons for other brewing modes only select and acknowledge a preview state.
 No real device validation is claimed. Desktop 1440px and tablet 820px layout,
 no horizontal overflow, dialogs, steppers and simulated timer checked in Chromium.
+# Retro gauge lighting study (unreleased)
+
+Branch: `feat/retro-gauge-lighting`, based on `1.261.1-zh.8`.
+Only the lighting treatment of the existing pressure/flow dial faces changes:
+two static lower tungsten pools, a darker upper edge, warm readable numerals
+and tick marks, and a subtle non-interactive glass reflection. Geometry, scales,
+machine data and pointer movement remain unchanged. Main and monitor views use
+the same lighting; both themes are covered. No audio or animation is added.
+The no-effects preference removes the glass reflection and inset shadows.
+
+Run `tools/test/retro-lighting-preview.cjs` with the same local Chromium setup
+as `component-preview.cjs`; it intercepts gateway traffic and uses synthetic
+6.4 bar / 2.7 ml/s values. Before/after, full-page and monitor screenshots are
+saved under `output/playwright/retro-lighting/`. No tablet changes or release.
+
+Validation: required i18n/yield/sleep checks, 98 light/dark page states and
+the main/monitor lighting checks pass. The legacy component preview font-load
+check now explicitly loads digit glyphs (`18`); its old default space did not
+match the numeric-only font's unicode range. Font files and rendering unchanged.

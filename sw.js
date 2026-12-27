@@ -10,6 +10,7 @@ var CORE = ['assets/ui/settings-gear.png', 'device-photos.css', 'assets/devices/
 
 CORE.push('component-finish.css');
 CORE.push('hifi-finish.css');
+CORE.push('retro-gauge-lighting.css');
 CORE.push('dot-numbers-compact.woff');
 CORE.push('esp-timing.js');
 self.addEventListener('install', function (e) {

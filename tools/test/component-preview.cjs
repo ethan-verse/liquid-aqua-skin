@@ -57,9 +57,10 @@ for(const theme of ['light','dark']){
  }
 }
 await p.evaluate(async()=>{
- await document.fonts.load('26px "Liquid Dot Numbers Compact"');
+ await document.fonts.load('26px "Liquid Dot Numbers Compact"','18');
  const c=document.createElement('canvas').getContext('2d');c.font='26px "Liquid Dot Numbers Compact"';
  if(!(c.measureText('1').width<c.measureText('8').width))throw Error('Compact 1 spacing not applied');
+ await document.fonts.load('30px "Liquid Dot Numbers Heavy"','18');
  c.font='30px "Liquid Dot Numbers Heavy"';if(Math.abs(c.measureText('1').width-c.measureText('8').width)>.01)throw Error('Live readings no longer fixed width');
 });
 await p.evaluate(()=>{document.body.classList.remove('night');document.querySelector('link[href="hifi-finish.css"]').disabled=true;drawChart();});
