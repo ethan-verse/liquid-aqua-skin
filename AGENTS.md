@@ -50,7 +50,7 @@ registration/sync when merging upstream. Preserve historical data. Run the
   the skin prevents Android process eviction or fixes whole-app Decaid restarts.
 - Preserve C13: the approved Hi-Fi light/dark finish, recessed enclosures, raised
   controls, flat gear/clock SVGs, confirmed-state sleep control and segmented battery.
-  Bundle component-finish.css, hifi-finish.css and dot-numbers-compact.woff in the
+  Bundle component-finish.css, hifi-finish.css, retro-gauge-lighting.css and dot-numbers-compact.woff in the
   offline cache. Static numerals use compact 1; live readings retain equal-width
   heavy dots. Run hifi-audit.cjs and component-preview.cjs for visual changes.
 - Preserve C14: connected primary ESP alone gets penetration + total time, with
@@ -58,6 +58,6 @@ registration/sync when merging upstream. Preserve historical data. Run the
   plugin >=0.2.1 status only, checks device/cycle/freshness and cancels stale results.
   Machine/Scale controllers own timer commands. Keep the scale connection slider,
   confirmed red/green round power key, primary preference clear/restore semantics,
-  and all sleep/hold protections. Run esp-timing.cjs, scale-switch.cjs and the
+  and all sleep/hold protections. In zh.9 the scale control is a 32px recessed red/green circle with the connected scale name; preserve its connection semantics. The light dial uses the main surface colour with local warm lighting; the AFC value has a read-only red/green mode/status lens. Run esp-timing.cjs, scale-switch.cjs and the
   light/dark esp-timing-browser.cjs checks; cache/package esp-timing.js.
 - Preserve user edits and credentials; do not print API keys or device secrets.

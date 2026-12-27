@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.8**。
+本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.9**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -20,6 +20,8 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 沿用 `liquid-aqua` 皮肤 ID，更新现有 Liquid Aqua，不额外创建一份皮肤。之后的中文更新与修复统一维护在 `feat/simplified-chinese` 分支；更新需要先由维护者同步并测试，不会自动跟随上游。
 
 ## 本次更新
+
+- **1.261.1-zh.9**：仪表灯光与连接状态修订。浅色仪表底色与主界面一致，仅叠加顶部／底部局部暖光；深色保留琥珀色复古背光。秤连接改为 32px 凹面圆形红绿状态按钮，连接后显示秤名；设备小灯增加凹面灯座，电池缩为 46×25px，保留五段电量颜色。曲线编辑器的自动流量校准数字前增加红绿凹面灯：自动且允许写入为绿，手动／关闭／暂停／不可用为红；不会修改校准值。保留 ESP 双计时、其他秤单计时与连接／休眠保护。沿用皮肤 ID，无需删除重装；ESP 插件继续使用 0.2.1。浅／深色 98 页面状态、44 项 ESP UI、178 项中英文功能回归及九组 Node 检查通过，均为模拟网关验证。
 
 - **1.261.1-zh.8**：顶部流程按钮以同色凹凸表达状态，选中凸起、运行内凹，移除整块彩色填充及运行扫光。秤连接开关缩至 46×26px、滑块 20px，保留外扩触摸范围。浅／深色横竖屏 44 项浏览器检查通过，覆盖四种流程选中／运行外观及原 ESP 双计时、其他秤单计时。只需更新皮肤，ESP 插件继续使用 0.2.1。
 

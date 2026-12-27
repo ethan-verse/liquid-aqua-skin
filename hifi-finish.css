@@ -237,8 +237,8 @@ html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater).active::afte
 html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater):is(.on,.active) .ab-sum{color:var(--ink-soft)}
 
 /* Small device lenses sit in a recessed socket, without a photo halo. */
-html body .app #btnConnect .cglyph::after{background:radial-gradient(circle at 35% 25%,#858991,#545965);border:1px solid var(--finish-edge);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
-html body .app #btnConnect .cglyph.up::after{background:radial-gradient(circle at 35% 25%,#63d69a,#209968);box-shadow:inset 1px 2px 3px #0005,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
+html body .app #btnConnect .cglyph::after{background:radial-gradient(circle at 35% 25%,#858991,#545965);background-color:#666a78;border:1px solid var(--finish-edge);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
+html body .app #btnConnect .cglyph.up::after{background:radial-gradient(circle at 35% 25%,#63d69a,#209968);background-color:#25c47b;box-shadow:inset 1px 2px 3px #0005,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
 
 /* Calibration lens reports automatic mode, never just a stored multiplier. */
 .afc-state-light{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;border:1px solid var(--finish-edge);background:radial-gradient(circle at 35% 25%,#d97567,#aa3f35);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low);vertical-align:middle}

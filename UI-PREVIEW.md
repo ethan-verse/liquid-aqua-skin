@@ -153,3 +153,8 @@ the main shell surface colour, retaining only local upper/lower warm lamp
 pools and a neutral glass inset. Remove the all-over gold fill and olive edge;
 light numerals and labels follow the interface ink tokens. Night unchanged.
 Supersedes the gold-face preview; no publication or tablet update.
+
+Release promotion: user approved the final same-surface/local-light design for
+1.261.1-zh.9. It is now maintained in feat/simplified-chinese. Earlier colour
+experiments above are historical; the final runtime uses the same light surface
+as the main shell, with local warm pools, and the existing dark amber face.
