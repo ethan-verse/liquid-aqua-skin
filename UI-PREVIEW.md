@@ -138,3 +138,12 @@ Validation: 44 light/dark ESP UI checks at 1280/820px, scale connect/disconnect
 preference/guard checks, required i18n/yield/sleep checks, AFC notice checks and
 light/dark main/monitor preview checks (including automatic/manual/held/off
 status lenses). All gateway calls were mocked; no hardware tests claimed.
+
+Latest light-theme lighting revision: the user supplied a vintage VU reference.
+The dial face now uses pale warm gold, a lower central lamp pool, a soft upper
+light and a subdued olive-gold edge, with dark labels under a glass sheen. The
+outer housing remains ivory and night lighting is unchanged. Original geometry,
+digits and pointer logic remain; no stock image, lettering or watermark is used.
+This supersedes the earlier ivory dial-face study only. Still unreleased.
+Validation for the gold-face revision: required i18n/yield/sleep checks,
+98 light/dark page states and isolated main/monitor lighting checks pass.
