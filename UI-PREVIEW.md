@@ -147,3 +147,9 @@ digits and pointer logic remain; no stock image, lettering or watermark is used.
 This supersedes the earlier ivory dial-face study only. Still unreleased.
 Validation for the gold-face revision: required i18n/yield/sleep checks,
 98 light/dark page states and isolated main/monitor lighting checks pass.
+
+Latest comparison: return the light dial's base to `var(--hifi-face)`, exactly
+the main shell surface colour, retaining only local upper/lower warm lamp
+pools and a neutral glass inset. Remove the all-over gold fill and olive edge;
+light numerals and labels follow the interface ink tokens. Night unchanged.
+Supersedes the gold-face preview; no publication or tablet update.
