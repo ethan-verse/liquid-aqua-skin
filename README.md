@@ -1,514 +1,248 @@
-# Liquid Aqua
+# Liquid Aqua — maintained Hi-Fi edition for Decaid
 
-A bright, liquid-glass WebUI skin for [Decaid](https://github.com/decentespresso/decaid), the Decent Espresso gateway app.
+**English** · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
-**한국어 설명서: [README.ko.md](README.ko.md)**
+An independently maintained fork of [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)
+for [Decaid](https://github.com/decentespresso/decaid). It adds built-in Simplified Chinese,
+custom Hi-Fi light/dark themes, brewing-scale controls and the features described below.
 
-![Main screen](docs/main.png)
+| Item | Current value |
+| --- | --- |
+| Repository | [ethan-verse/liquid-aqua-skin](https://github.com/ethan-verse/liquid-aqua-skin) |
+| Installation branch | **feat/simplified-chinese** |
+| Current maintained release | **1.261.1-zh.11** |
+| Upstream baseline | v1.261.1, commit 4914793 |
+| Permanent skin ID | liquid-aqua |
+| Downloads | [Latest maintained release](https://github.com/ethan-verse/liquid-aqua-skin/releases/latest) |
 
-Everything you need for a shot is on one screen: the water tank and every temperature across the top, the scale and the recipe side by side, the extraction graph filling the left, and your profiles, your coffee and your last shot down the right. Nothing scrolls, nothing hides behind a menu.
+**Install from the maintained branch above or its Release ZIP.** The repository's
+main branch also carries these guides, but is not the installation/update channel.
+Upstream releases do not automatically include this fork's customizations.
 
-It is a single file. `index.html` holds the markup, the styles and the JavaScript — no build step, no dependencies. It talks to the Decaid gateway over its REST and WebSocket APIs on port `8080`.
+## What this edition provides
 
----
+- Built-in Simplified Chinese alongside English and Korean; Chinese does not require AI or an API key.
+- Ivory light panels; dark panels with bright gold backlit pressure/flow dials and dark readings in zh.11. Recessed panels, tactile keys, flat icons, local device photos and segmented battery indication.
+- Real heavy round-dot numerals at 15px and above, compact static 1 spacing and equal-width live readings. Smaller numerals, labels and units retain their normal fonts.
+- Only the **machine and brewing scale** in the device area. Dosing-scale/grinder setup and grinder-plugin recommendations are removed from this fork.
+- Independent remembered target yield for each profile, plus directional half-gram alignment for yield adjustment buttons.
+- The selected profile's latest actual extraction on the idle graph; recipe preview when that profile has no recorded extraction.
+- Main and monitor extraction axes start at 0–10, expand to 0–12 when actual pressure/flow/weight-flow exceeds 10, with one-unit ticks.
+- Optional preferred-scale rediscovery for Bookoo Mini and the selected TIMEMORE ESP plugin scale.
+- ESP-only penetration/total clocks; ordinary scales retain one clock.
+- Profile/bean management, shot logs, comparisons, tasting records, optional AI tools and Auto Flow Calibration integration.
 
-## Contents
+## Requirements and installation
 
-- [Requirements](#requirements)
-- [Install](#install)
-- [The main screen](#the-main-screen)
-- [Pulling a shot](#pulling-a-shot)
-- [Steam, flush and hot water](#steam-flush-and-hot-water)
-- [Monitor](#monitor)
-- [Profiles](#profiles)
-- [Beans and grinders](#beans-and-grinders)
-- [Shot log](#shot-log)
-  - [Comparing shots](#comparing-shots)
-  - [AI reading](#ai-reading)
-- [Settings](#settings)
-- [Sleep screen](#sleep-screen)
-- [Where things are stored](#where-things-are-stored)
-- [Troubleshooting](#troubleshooting)
-- [Development](#development)
+Use Decaid with its machine and WebUI APIs; current host integration was checked
+against Decaid 0.9.5. Device drivers, BLE permissions, machine connection and plugin
+installation are managed by Decaid, not replaced by the skin.
 
----
+### GitHub Branch installation
 
-## Requirements
+1. Open Decaid's native **Web Interface** management page.
+2. Choose **Install from GitHub Branch**.
+3. Enter Repository `ethan-verse/liquid-aqua-skin` and Branch `feat/simplified-chinese`.
+4. Install, select Liquid Aqua and open the skin. Check the displayed version.
+5. Connect the machine and brewing scale before testing a shot.
 
-| | |
-|---|---|
-| Gateway | Decaid, with the WebUI server running |
-| Display | Designed for 1280×800; scales to fit anything else, up to 1.6× |
-| Browser | Any current browser. Chrome, Safari and the Android WebView are what it is tested against |
-| Optional | A Google Gemini API key, for reading a coffee bag from a photo and for profile suggestions |
+### Release installation and updates
 
-The skin needs nothing else. No account, no cloud service, no telemetry.
+For a ZIP install, use the release asset `liquid-aqua-1.261.1-zh.11.zip`, not GitHub's
+Source code archive and not index.html alone. The skin includes local CSS, scripts,
+fonts and images that must be installed together.
 
-## Install
+For an existing maintained installation: **Decaid → Web Interface → top-right menu →
+Check for updates**, then reload the skin. Keep the skin ID and existing source.
+The account is now ethan-verse; an installation recorded under the old username
+can use GitHub's redirect. Do not uninstall merely because of the rename.
+If switching a ZIP snapshot or another source, check Decaid's source rules first:
+0.9.5 can refuse cross-source replacement. Back up before changing installations.
 
-**From the app.** Open Decaid's skin manager and install from a GitHub release, pointing at `SongPaul/liquid-aqua-skin`.
+## First shot: practical sequence
 
-**From the API.**
+1. Choose your interface language and light/dark theme in Settings → General.
+2. Tap the device photos to connect the machine and select a **primary / brewing** scale.
+3. Select a profile from the right-hand card or profile library.
+4. Choose the coffee bean/batch so its details are recorded with the shot.
+5. Set dose, target yield, ratio and temperature. Place the cup and allow the normal tare/preparation sequence to complete.
+6. Start extraction. Watch the live pressure, flow, weight flow, weight and timer; the full monitor offers a larger view.
+7. After completion, open the shot log, enter actual figures and tasting notes, then save the log.
 
-```bash
-curl -X POST http://<gateway>:8080/api/v1/webui/skins/install/github-release \
-     -H 'Content-Type: application/json' \
-     -d '{"repo":"SongPaul/liquid-aqua-skin","tag":"v1.2.35"}'
+Use water for the first device/timer check. A disconnected machine or scale should
+be resolved in Decaid's device panel rather than treated as a graph/UI problem.
+
+## Header, devices and recipe controls
+
+The header shows time, segmented battery, machine/scale photos, workflow actions,
+sleep and settings. Photo LEDs are green when connected and dim when disconnected.
+The scale area's smaller recessed round control is green/red for connected/disconnected,
+with the scale name shown after connection. Turning it off clears the preferred-scale
+reconnect selection while remembering the last device for the next manual on action;
+active brewing blocks disconnection through this control.
+
+The profile's first load uses its target yield. Your later adjustments are remembered
+by profile ID and restored when switching back. This does not overwrite the profile file.
+Yield buttons align in the requested direction: 74.6 + becomes 75.0; 75.1 − becomes 75.0.
+Direct entry retains one decimal. The upstream yield ceiling is 200g; ratio adjustment
+uses the upstream 1:5 ceiling and dose-dependent boundaries. The ratio display omits
+1: — a displayed 2.0 still means 1:2.
+
+Steam, flush and hot-water actions keep their own settings. Check the selected action's
+parameters before starting; do not use a profile or recipe change to interrupt a running operation.
+
+## Graphs, profile history and monitor
+
+Select a profile while idle to show **that profile's last actual shot**. A profile
+without history shows its recipe curve. This is not the globally most recent shot.
+Starting a real extraction replaces review data with live readings. The standard
+pressure/flow axis starts at 10 and expands to 12 on actual peaks above 10; it resets
+for the next shot. Temperature has its separate graph.
+
+Open the full monitor for larger gauges and graphs. Use the shot log's **Compare**
+mode for multi-shot overlays: search/filter the relevant shots, select up to **four**,
+and choose pressure, flow, weight, weight flow, group temperature or All. The table
+helps compare dose, yield, ratio, duration and recorded tasting measurements.
+
+## Profiles and beans
+
+The profile library supports search, favourites, tags, editing steps and limits,
+saved-version history and imports supported by the gateway. Pourstep import uses
+its four-digit recipe code and requires the separate Pourstep plugin; it is not built
+into this skin. Review an imported profile before loading it.
+
+Create a bean and then a batch for its roast date, roast level and bag information.
+Record origin/process/variety, attach bag photos and use the bean for the next shot.
+The bean card shows roast/rest information, and the shot log retains the selected
+bean context. Optional AI label scanning and profile suggestions are described below.
+This fork does not expose dosing-scale or grinder configuration; old recorded metadata
+is not a new device-control feature.
+
+## Shot logs, tasting and local feedback
+
+Open the last-shot card or the shot log, select a shot and review the recorded curves.
+Correct dose/yield or bean context when needed, add rating and tasting notes, and
+enter TDS/EY when you have the relevant measurements. Save the log to keep edits.
+Local shot feedback checks recorded pressure/flow/weight without an AI key or online
+model. Treat its diagnosis and suggested next settings as something to compare with
+your taste, not as an automatic replacement for the profile.
+
+AI Analyse and Tune profile are separate optional tools. A local graph, saved shot,
+or offline feedback does not imply that an AI request has been made.
+
+## Brewing scales and automatic reconnect
+
+Select the intended scale once as the primary brewing scale, then enable **Reconnect
+the preferred brewing scale** in Settings → Scale if desired. Supported fork-specific
+rediscovery is for the selected Bookoo Mini or plugin-prefixed TIMEMORE ESP device.
+It does not choose a nearby scale merely because its brand matches.
+
+The skin checks eligibility every 5 seconds, not a BLE scan every 5 seconds. It waits
+for idle/awake conditions and uses a cooldown of at least about 30 seconds after an
+attempt. Active operations, sleep, firmware work, manual device operations or another
+connection prevent a new attempt. Wake an ESP physically after its power-off command;
+a sleeping scale cannot advertise for rediscovery.
+
+### TIMEMORE ESP setup and dual clocks
+
+1. Install and enable the separate [ESP plugin](https://github.com/ethan-verse/decaid-timemore-esp). Version **0.3.0** is recommended; cycle readout requires at least 0.2.1.
+2. Set its timerControl to penetration, reload it and reconnect BM-ESP as the primary scale.
+3. Select espresso mode on the scale manually, place/tare the cup and start through Decaid.
+4. Only when the connected primary is ESP does the skin show **Penetration / Total** together, with weight retained. Both begin with the machine's shot clock; penetration freezes after the plugin confirms sustained liquid detection, while total continues to machine completion.
+5. Bookoo, other ordinary scales and disconnected ESP retain the single-clock layout.
+
+Total is the machine's complete shot time, not simply the scale's left-timer value.
+The plugin drives the physical timer commands; the skin reads its status without
+sending duplicate commands. Detection is based on stable weight/flow, not an optical first drop.
+
+## Machine sleep, screen wake and ESP sleep
+
+A short sleep press requests sleep; the screen saver/dimming starts only after the
+machine reports sleeping. A failed request must not make the UI pretend to sleep.
+Tap the sleep screen to request wake. The round power key is green for confirmed
+awake, red for confirmed sleeping and disabled when offline.
+
+A hold of about 0.8s can leave the app when the corresponding Display setting is
+on; turning that option off keeps the action inside the skin. Android may still
+terminate Decaid in the background — the skin does not guarantee prevention of a
+whole-app restart or a new device initialization on return.
+
+For ESP to sleep with the machine, separately update its plugin to 0.3.0, keep
+sleepWithMachine enabled and Decaid scale power mode at displayOff or disconnect.
+The host waits for actual machine sleep, then the plugin sends its verified final
+power command. The skin does not duplicate it. **Touch/use a physical scale key to
+wake ESP afterwards; remote BLE wake is not provided.** See the plugin's sleep guide.
+
+## Auto Flow Calibration and the flow calculator
+
+Auto Flow Calibration is a **separate plugin**, not bundled in the skin. Install/load
+it, configure its required machine information, and use **Auto** mode with writes
+allowed if you want automatic learning. The profile editor shows the profile's
+calibration value and status; green means automatic mode is available to write,
+red covers manual, disabled, paused or unavailable states. Green does not mean every
+shot must produce an adjustment.
+
+After a shot, the change dialog appears only for a confirmed actual write associated
+with that shot. No change, insufficient evidence or a paused plugin can legitimately
+produce no dialog. Check the plugin's own status before assuming the skin failed.
+The plugin owns per-machine/profile identity and stored values; changing profile
+content may create a different automatic record. Do not assume old values apply
+unchanged, and do not confuse Manual records with Auto learning.
+
+The shot log's flow calculator redraws a recording at another multiplier. Applying
+to Manual is a deliberate plugin-mode/value change; writing a machine calibration
+outside AFC may cause AFC to pause for review. Review the target before confirming.
+
+## Optional AI tools
+
+Choose Gemini, Claude or OpenAI in Settings → AI and configure/check your own provider
+key. Built-in Chinese, normal brewing, graphs and local feedback do not need AI.
+Provider availability, quota and charges depend on the provider/account; the skin
+is not a free API entitlement.
+
+- Bean page → Scan label: attach or capture bag photos, review the fields and save the bean/batch.
+- Bean page → Suggest profile: asks about the installed profile library; review the recommendation before loading.
+- Shot log → Analyse: select a recorded shot (or comparison), run the analysis and compare suggestions with the curves and tasting notes.
+- Tune profile: inspect proposed changes before accepting/saving them.
+
+AI requests send relevant bean/profile/shot information to the chosen service.
+Keys and some settings belong to the current device; the phone may need its own
+configuration. Never include keys in screenshots or issue reports. Third-party
+plugin pages and model output are not guaranteed to use the skin's selected language.
+
+## Phone, storage and troubleshooting
+
+Settings → Phone provides an address/QR code for the gateway's phone page. Keep the
+phone on a network that can reach the tablet and use the address Decaid provides.
+Some data lives in Decaid, while skin preferences and browser storage belong to the
+current installation/origin. Back up before clearing WebView storage, deleting a skin
+or changing its distribution source; do not assume all local preferences will migrate.
+
+| Problem | What to check |
+| --- | --- |
+| Machine/scale disconnected | Native Decaid device state, primary-scale choice, BLE permissions and another app holding the scale. |
+| ESP shows only one clock | Exact connected primary, plugin >=0.2.1, penetration setting and a compatible native cycle. |
+| Latest profile curve is missing | That profile needs an actual saved shot with measurements; otherwise recipe preview is expected. |
+| No AFC popup | Plugin installed/enabled, Auto mode, writable state and a confirmed change for this shot. |
+| Old style remains after updating | Confirm installed version/source, finish the current operation and reload the skin. |
+| API refuses the address | Open the gateway's own IP/allowed host address and follow Decaid's refusal message. |
+| Decaid fully restarts after screen-off | Check Android/Decaid lifecycle separately; sleep UI changes cannot prevent process eviction. |
+
+## Development, provenance and verification
+
+Runtime is static HTML/CSS/JS with bundled fonts/images; no frontend build step is
+required. From the installed branch, a local preview can use:
+
+```sh
+python3 -m http.server 8081
 ```
 
-Omit `tag` to take the latest release.
-
-**For development.** Serve the folder and point a browser at it — the skin finds the gateway on its own:
-
-```bash
-python -m http.server 8081
-```
-
----
-
-## The main screen
-
-### Header
-
-The brand, then the machine and the scale with a dot each — green when connected, grey when not. On the right:
-
-| Button | Tap | Hold |
-|---|---|---|
-| **Start** | Begins the shot; becomes **Stop** while one runs | — |
-| **Steam** / **Flush** / **Water** | Runs that action | Opens its options |
-| **Sleep** | Puts the machine to sleep and shows the [sleep screen](#sleep-screen) | — |
-| **⚙** | Opens [Settings](#settings) | — |
-
-If the machine has a GHC (the physical button group), the machine's own buttons run the actions, so Steam, Flush and Water open their options on a plain tap instead, and Start is hidden. The skin detects this and relabels itself.
-
-The tablet battery appears next to the brand when the gateway reports it, or from the browser as a fallback.
-
-### Water and temperature bar
-
-The tank fills from the bottom and carries a slow wave. Its colour is the **mix temperature**, which is the water that will actually hit the coffee:
-
-| | |
-|---|---|
-| up to 80 °C | blue |
-| 80 → 95 °C | one shade per degree, through teal, green, yellow and orange |
-| 95 °C and above | red |
-
-If the tank is genuinely low it turns red regardless, and a warning appears next to the percentage. On a plumbed machine with the refill kit enabled the tank always reads full and the colour stays with the temperature.
-
-### Scale and recipe
-
-Across the top of this card sit the current **steam, flush and water settings** — the preset name if the numbers match one, otherwise `Custom`. Tap any of them to open its options.
-
-Below on the left: live weight with a **Tare** button, the shot timer, and the two [dials](#the-dials). On the right, the recipe as four steppers:
-
-| | |
-|---|---|
-| **Dose g** | ± 0.1 |
-| **Yield g** | ± 0.5 |
-| **Ratio** | ± 0.1, recalculating the yield from the dose |
-| **Grind** | ± one step of your grinder's own step size |
-
-Tap any number to type it on a keypad instead. The grinder's name sits under its stepper — tap it to open that grinder's page.
-
-### The dials
-
-![The dials](docs/gauges.png)
-
-Pressure and flow are arc gauges. The band is not decoration — it is read off **the profile you have loaded**, so the same needle means different things under different profiles.
-
-A pressure step targets its own pressure, and a flow step's limiter is the pressure it must not exceed; for flow the two roles swap. Steps that target almost nothing — the drip and pre-fill stages — are left out. What remains is the range the profile actually works in, and the dial is divided around it:
-
-| Band | | |
-|---|---|---|
-| Grey | far short | the puck is not taking pressure at all |
-| Amber | short | usually a grind that is too coarse |
-| **Green** | **on profile** | **where the profile asked to be** |
-| Red | over | the machine is pushing harder than the profile ever wanted |
-
-The label under the reading names the band you are in, in its colour. The scale is quartered, so pressure reads 0 · 3 · 6 · 9 · 12 and flow 0 · 2 · 4 · 6 · 8.
-
-The dials retarget with the action: during hot water the left one becomes mix temperature on a 0–100 scale, during steam the right one becomes steam flow on 0–2.5. Neither carries the espresso bands, because the profile's pressure range has nothing to say about them.
-
-With no profile loaded the arc is a single neutral band and only the scale reads.
-
-### Extraction graph
-
-Pressure, flow, weight, group and mix temperature and the target, with step boundaries marked and the final value labelled on each line. It switches to a steam, flush or hot-water graph while those run.
-
-**Tap the graph** to open the [monitor](#monitor).
-
----
-
-## Pulling a shot
-
-1. Check the recipe — dose, yield, grind.
-2. Check the profile in the carousel. The one with the **green ring** is loaded.
-3. **Start**. The graph begins when real extraction does, not while the machine is heating.
-4. The shot ends, and if *Auto-open shot log* is on, the tasting form opens straight away.
-
----
-
-## Steam, flush and hot water
-
-Tap the chip in the recipe card, or hold the header button, to open the options for that action. Each has up to three named presets, and **+ Save current** stores what is on screen as a new one.
-
-**While the action runs**, the recipe card turns into live controls for exactly the numbers that action uses, with the action and a **Stop** button underneath:
-
-| | |
-|---|---|
-| Steam | temperature, seconds, flow |
-| Flush | temperature, seconds, flow |
-| Hot water | temperature, volume, seconds, flow |
-
-Changes take effect as you tap. The gateway does no debouncing of its own and drops requests that queue too long, so the skin batches your taps and writes once, 450 ms after you stop — five taps produce one write.
-
-The chip band stays visible the whole time, with the running one outlined, so you can see the other two settings without leaving.
-
-### Milk thermometer
-
-With a thermometer plugin turned on (any plugin that drives a sensor, such as [LEBREW TEMP](https://github.com/SongPaul/lebrew-temp-plugin)), the connection sheet gains a **Thermometer** cell to connect and disconnect it, and the steam card gains two blocks:
-
-- **Milk now**: the thermometer's reading, green once it reaches the target.
-- **Milk target**: the temperature steaming stops at, from 30 to 90 °C, or *off*. It is saved as the workflow's `steamSettings.stopAtTemperature`, and the gateway stops the steam at it. The skin only marks the reading and says so; a second stop request from the skin would count as the second tap of the two-tap steam purge setting and purge straight away.
-
-While steaming, the bar under the live controls shows the milk against its target.
-
-### Bean doser
-
-With the RedxKey bean doser plugin (`redxkey.reaplugin`) turned on, the connection sheet gains a **Bean doser** cell. It lists every connected module, each with its own disconnect, and the modules in reach with connect. Up to four modules can be connected at once, which is the gateway's limit for one plugin.
-
-With a module connected, the bean card has two tabs: **Bean** and **XDOSING**, which shows how many modules are connected. **Dispense beans** in the cell opens XDOSING too.
-
-- XDOSING lists every connected module on one line each: its number, its bean, its grams, **Dispense** and **Use**. **Dispense all · N g** sits beside the tabs.
-- Modules are numbered in the order they are connected. Each can be given a bean from the bean list, shown as the coffee and then the roaster, and kept on this tablet under the module's name with its grams.
-- Grams run from 0 to 25.5 g in 0.1 g steps and are typed on the skin keypad. A single module with nothing kept starts at the recipe dose.
-- **Dispense** pours one module; **Dispense all** pours every module with grams above zero, together.
-- A module that pours makes its bean the recipe's bean, so the next shot is saved with it. **Dispense all** takes the bean of the module that poured the most. **Use** does the same without pouring, and reads **In use** for the module whose bean the recipe has.
-- A module's number turns green once it has poured, amber if it failed or may have poured; the XDOSING tab does the same. A dispense that failed after the start byte was sent may have poured, and the next dispense on it asks first.
-
----
-
-## Monitor
-
-![Monitor](docs/monitor.png)
-
-One action, full screen: the graph worth watching and the numbers worth reading from across the room. It opens itself when a shot, steam, flush or hot water starts — turn that off with *Full-screen monitor* in Settings — and tapping the extraction graph opens it at any time.
-
-| | |
-|---|---|
-| Heading | for a shot, the profile name on its own with the bean, roaster, grinder and grind beneath. Steam, flush and water are not pulled on a profile and have nothing to do with the bean, so the **action names itself** instead |
-| **Extraction** | the large graph: pressure, flow and weight |
-| **Temperature** | a second, smaller graph beneath it — group, mix and target, or steam / water temperature depending on the action |
-| Weight · Elapsed | large enough to read at a distance |
-| The two dials | the same bands and scale as the main screen, at twice the size |
-| Settings | the recipe for a shot — dose, yield, ratio. For the other actions, that action's own settings: `150° · 50s · 0.8 ml/s` |
-| **Stop** | stops whatever is running, without leaving the page |
-
-**Close puts the page away; it does not stop the machine.** Those are separate acts, so the monitor carries its own **Stop** while an action runs. It is hidden when a GHC is fitted — the group head owns starting and stopping there, which is why the main screen hides its Start for the same reason.
-
-The two graphs share a width, a padding and a sample count, so a moment on one is directly above the same moment on the other. Splitting them lets the extraction graph keep its whole height for pressure and flow instead of sharing it with a temperature axis.
-
-**The monitor outlives the action.** However it was opened, it stays until you close it — the graph and the numbers are worth reading after the pour, not just during it. Stop withdraws when there is nothing left to stop, and the heading keeps describing what is on screen: a finished steam still reads *Steam*, with its own settings, until you close the page or the next action starts.
-
----
-
-## Profiles
-
-![Profile editor](docs/profiles.png)
-
-### The carousel
-
-Your **favourites**, plus whatever is **loaded** even if it is not a favourite. Two markers, two meanings:
-
-| | |
-|---|---|
-| **★** amber | a favourite |
-| **green ring** | currently loaded on the machine |
-
-The caption says which is which. When the centred card *is* the loaded one it reads `● Currently loaded`; when you scroll past it, `● Loaded: <name> · tap center to change`.
-
-- **Tap the centred card**, or a chip in the strip below, to load that profile.
-- **☆ in the header** adds the profile you are looking at to your favourites, or removes it.
-- **Edit ✎** opens the editor.
-
-Favour as many as you like. The carousel draws a few at a time and the strip beneath scrolls, keeping the centred card in view.
-
-Favour as many as you like. The carousel draws a few at a time and the strip beneath scrolls, keeping the centred card in view.
-
-### The editor
-
-The left column lists every profile with its curve, its tags and a star. Above it:
-
-- **Search** by name.
-- **Espresso / Brew · tea / Clean · manual / All** filters, and **Hidden** for profiles you have hidden.
-- **✨ Classify with AI** reads your whole catalogue once and tags each profile — roast level and shape.
-- **Tag chips** filter the list, with a count each. Tags come from the profile's own shape (pressure, flow, blooming, decline, low pressure, high or low temperature) so they work with no AI at all.
-- The **eye** hides a profile from the pickers without deleting it. The **star** favourites it.
-
-The right column edits the selected profile: title, notes, **card colour** (nine presets or a colour picker — this is the colour its card shows everywhere), **roast level**, and the steps, one at a time, with a live curve above.
-
-At the bottom: **Cancel**, **Use for shot** and **Save Profile**. *Use for shot* loads what is on screen, so unsaved edits are what the machine gets; the stored profile is untouched until you save.
-
----
-
-## Beans and grinders
-
-![Beans](docs/beans.png)
-
-Reachable from **Edit** on the bean card, or by tapping the grinder name in the recipe.
-
-### Beans
-
-A coffee is one bean; each time you buy it again is a **batch** with its own roast date and roast level. The bean carries what does not change — roaster, name, origin, region, producer, processing, variety, altitude, species, decaf. Days off roast on the main screen come from the batch you are using.
-
-**Use for shot** puts the bean in the workflow so every shot records what it was pulled with.
-
-### Reading the bag
-
-With a Gemini key set, **✨ Scan label with AI** fills the form from a photo of the bag.
-
-- **📷 Camera** or **🖼 Attach** on the tablet.
-- **📱 Use phone** shows a QR code. Open it on a phone, photograph the bag there, and the result saves straight to the gateway — useful because the tablet is usually mounted.
-
-The scan keeps what the bag says, in the language the bag says it, and puts anything that has no field of its own into the notes. Scanning a coffee you already have offers to add it as a **new batch** rather than a duplicate bean.
-
-### Three panes
-
-A bean page does three separate jobs, so it has a tab each:
-
-| | |
-|---|---|
-| **Bean** | the scan strip, every field, the batch |
-| **Profiles** | which profile for this coffee |
-| **History** | what it has actually been pulled at |
-
-It opens on **Bean**. A new bean has no History tab yet, and the Profiles tab carries a count as soon as a scan produces suggestions, so a scan's result is visible from the pane you are typing in.
-
-### Profiles for this bean
-
-![Profiles for this bean](docs/bean-profiles.png)
-
-One list, whatever the source. Each row is the profile's curve, its name and the badges that apply — `Pick 1` with the reason the AI gave, `14 shots` with the date it was last used, or both on the same row when a suggestion is also something you already brew.
-
-| | |
-|---|---|
-| **Use** | loads it onto the machine |
-| **Edit** | opens it in the profile editor |
-| **History** | jumps to the History tab showing only the shots pulled with it — the averages recompute for that profile alone, and the chip clears the filter |
-
-- **Suggest a profile for this bean** asks AI which of *your installed* profiles suits this coffee, and ranks five. Saved with the bean, so reopening it costs no API call.
-- The counts come from your own shot history — no AI needed.
-
-### This bean so far
-
-![This bean so far](docs/bean-history.png)
-
-Everything the shot history knows about this coffee. It appears once the bean has been pulled at least once.
-
-| | |
-|---|---|
-| **Avg dose / yield / ratio / grind** | Averaged over every recorded shot. A shot's own annotation wins over the recipe it was pulled with, because that is what really landed on the scale. The ratio is averaged per shot, not derived from the two averages. Grind averages the numbers when the grinder uses a dial, and falls back to the setting used most when it uses named positions |
-| **Avg rating** | Shown only if you have rated any of them |
-| **Shot count and date range** | Beside the heading |
-| **Every shot** | The latest 20, each with its profile's curve, when it was pulled, dose to yield with the ratio, the grinder and grind it went through, and its rating. **Tap one** to open it in the shot log — the graph there is the recording, not the profile's shape, alongside every metric and the tasting log |
-
-### Grinders
-
-A grinder is a **brand** and a **model**, and then whatever its burrs are.
-
-**✨ Fill from AI** takes the two names and fills in the burr set, the geometry, the diameter and a few sentences on what the grinder is like to use. It is told never to guess a burr size: a grinder it does not recognise comes back empty rather than plausible, because a wrong 64mm would go on to mislead every reading that follows. Everything it fills stays editable.
-
-The gateway stores a grinder under a single name, so the brand and model are joined for it and the skin remembers where they split.
-
-**What it grinds with reaches the rest.** The AI reading of a shot and the profile recommendations for a bean are both given the grinder — geometry, size, burr set, its notes and the dial it was on. A grind change is then suggested in terms of *your* grinder's dial, and a profile is weighed against burrs that can actually feed it.
-
-Model, burrs, burr type and size, and a grind setting that is either a **numeric dial** with your own fine and coarse step, or a list of **named presets**. Notes for anything else.
-
----
-
-## Shot log
-
-![Shot log](docs/shotlog.png)
-
-Every recorded shot, newest first, with its rating. Pick one to see the recorded curve — pressure, flow, weight and the temperatures as they actually happened — the headline numbers, and the tasting log:
-
-| | |
-|---|---|
-| Bean & grinder | the roaster, coffee, grinder and grind the shot was recorded with — correct them here when the wrong bean was loaded or the grind was typed after the fact |
-| Actual dose / yield | what really landed on the scale |
-| TDS % / Extraction yield % | if you measure it |
-| Enjoyment | five stars |
-| Notes | free text |
-
-**Save Log** writes it back to the gateway. Turn on *Auto-open shot log* in Settings to have this open by itself when a shot ends.
-
-### Comparing shots
-
-![Comparing shots](docs/shot-compare.png)
-
-A shot on its own tells you what happened. Two of them tell you what changed.
-
-Every row in the list carries a **+** on its right. Press it and the shot joins a comparison, taking a colour and a number; press it again to drop it. Up to four at once.
-
-With two or more picked, the detail becomes an overlay instead: one measurement across every shot, on a shared axis, so the difference between two pulls is the distance between two lines.
-
-| | |
-|---|---|
-| **Pressure / Flow / Weight / Group** | pick which one to overlay; the axis rescales to whichever is showing |
-| **All** | every measurement at once — colour still says which shot, the dash says which measurement |
-| Colour key | which line is which shot, with the time it was pulled |
-| The table below | dose, yield, ratio, time, peak pressure, group temperature, grind setting, TDS, EY and rating, one column per shot |
-
-The time axis comes from the recordings themselves, not from the measurement on show, so switching tabs never moves a shot along it.
-
-![All measurements at once](docs/shot-compare-all.png)
-
-**All** draws the same two scales a single recorded shot uses — pressure down the left, temperature down the right, flow and weight between them — with a key under the chart for the dash patterns.
-
-**Clear** puts you back on the single shot you had open. Picking a single shot never disturbs a comparison — the **+** buttons and the row selection are independent.
-
-### AI reading
-
-![AI reading](docs/shot-ai.png)
-
-Under the numbers, **Analyse** sends the shot to Gemini and asks it what the curve did. It gets the profile it was pulled on, the bean and grind, the measured figures, your tasting notes, and the curve itself downsampled to about two dozen points — the same recording you are looking at, not a summary of it.
-
-It comes back as a verdict, a few observations and up to three things to change next, each with its reason.
-
-It works on a comparison too, and then the question changes: what actually differs between these shots, and which one to chase. The prompt tells it to ground every claim in the numbers it was given and to say so where the data cannot settle something.
-
-Readings are cached in your browser against the shots they were made from, so reopening a shot brings its reading back without spending another call. Needs a Gemini API key in Settings — without one, **Analyse** takes you there instead.
-
----
-
-## Settings
-
-![Settings](docs/settings.png)
-
-### General
-
-| | |
-|---|---|
-| Language | Auto, English, 한국어 |
-| Temperature | °C / °F |
-| Weight | g / oz |
-| Night mode | Dark theme |
-| Auto night mode | Switches by time of day |
-| Auto-open shot log | Shows the tasting form as soon as a shot ends |
-
-### Display
-
-| | |
-|---|---|
-| Brightness | Panel brightness; 100 = auto |
-| Full-screen monitor | Open the [monitor](#monitor) by itself when an action starts |
-| Keep screen awake | Holds the screen on while the machine is awake. Released the moment it sleeps, so the tablet's own timeout can take over |
-| Low-battery dimming | Caps brightness when the battery is low |
-| Dim on sleep | Lowers brightness while the sleep screen shows |
-| Sleep brightness | How far it dims |
-
-### Machine
-
-Refill warning level, water calibration (two-point or by pouring a measured amount), refill kit and its override, and flow calibration multipliers.
-
-### Firmware · AI · Plugins
-
-Firmware version and update. The **Gemini API key**, stored on that device only and used for label scanning, profile suggestions and classification. Installed plugins and their configuration.
-
----
-
-## Sleep screen
-
-![Sleep screen](docs/sleep.png)
-
-Sleep from the header button, or let the machine sleep on its own — the skin follows either way. A clock, the date, the battery, and a hint to tap.
-
-It is built to cost as close to nothing as a screen can:
-
-- the wake-lock override is **released**, so the tablet's own display timeout applies
-- the interface behind the lock stops painting, and the graph stops redrawing
-- the tank's wave animation is paused, not merely hidden
-
-The full-screen pages — beans, the profile editor, the shot log, settings — do the same while they are open: the interface behind them stops painting and its wave stops ticking, which takes a page from 38 to 5 ms of CPU per second.
-- brightness drops to your sleep level and is restored on wake
-- **four of the five WebSockets are closed** and reopened on wake
-
-That last one is about the radio, not the processor. Water levels are not on the lock screen and cost a packet a second; the scale, devices and display channels send nothing at all and only hold connections open. Only the machine snapshot stays, because that is how a machine woken at the group head is noticed.
-
-Measured with the machine driven through idle and sleeping:
-
-| | awake | asleep |
-|---|---|---|
-| CPU | 26 ms/s | **0.6 ms/s** |
-| WebSocket frames | 2.8 /s | **1.8 /s** |
-
-The scale is not this skin's to manage: the gateway's *Scale power mode* already disconnects it when the machine sleeps.
-
----
-
-## Where things are stored
-
-**On the gateway**, so every device sees the same thing: the workflow (profile, dose, yield, grinder, coffee), steam, flush and hot-water settings, beans and batches, grinders, shots and their tasting notes. A profile's colour, tags and roast level ride along in its `metadata`; a bean's saved suggestions in its `extras`.
-
-**On the device**, in `localStorage`:
-
-| Key | |
-|---|---|
-Settings live on **the gateway**, under the key-value namespace `liquid-aqua`, and the browser keeps a copy.
-
-The gateway serves each skin generation from its own port, so every update lands the browser on a new origin and `localStorage` starts empty — anything kept only there is lost on the next patch. The store outlives a generation; the local copy makes the skin start instantly and keeps working when the gateway cannot be reached.
-
-| On the gateway | |
-|---|---|
-| `prefs` | language, units, night mode, monitor and sleep options, water calibration, Gemini key |
-| `favs` | favourite profiles |
-| `presets` | steam, flush and water presets |
-| `shotai` | AI readings, keyed by the shots they were made from |
-
-The first run after an update finds an empty store only if you have never saved anything; otherwise whatever this browser still holds is pushed up, so existing settings carry over rather than being lost.
-
-| Cached in the browser | |
-|---|---|
-| `aurora_prefs` | language, units, night mode, sleep options, water calibration |
-| `aurora_favs` | favourite profiles |
-| `aurora_presets` | steam, flush and water presets |
-| `aurora_shotai` | AI readings, keyed by the shots they were made from |
-| `aurora_gemini` | the API key on a phone that scanned a bag |
-
----
-
-## Troubleshooting
-
-**The tank is red and the water is not hot.** The tank is reading at or below the refill level. On a plumbed machine, turn *Refill kit* on in Settings › Machine — the gauge then reads full and the colour follows the temperature.
-
-**AI buttons do nothing.** No Gemini key. Settings › AI.
-
-**The phone QR opens a page that cannot reach the gateway.** The gateway is reporting an address the phone cannot see. Open the skin once on the phone using the gateway's LAN address; it remembers it for the QR.
-
-**The screen never turns off.** *Keep screen awake* is on and the machine is awake. It is released automatically once the machine sleeps.
-
-**Everything is tiny or clipped.** The skin lays out at 1280×800 and scales to fit. Very narrow windows will letterbox rather than reflow.
-
----
-
-## Development
-
-```
-index.html          the entire skin
-inter-*.woff2       the interface font, so nothing is fetched from the internet
-skin-manifest.json  id, name, description, version
-docs/               screenshots for this README
-```
-
-No build, no package manager. Edit `index.html`, reload.
-
-Conventions that keep it coherent:
-
-- Every control is at least 40 px on its shortest side, and nothing renders below 11 px.
-- One gradient-filled control per view — the primary action. Everything else that carries the accent colour is tinted, not filled.
-- Values are the content and buttons are chrome: the number is larger than the buttons around it.
-- Layout is a fixed 1280×800 stage. If something new does not fit, something else gives up height on purpose.
-
-## License
-
-MIT
+Open http://127.0.0.1:8081/. Without a local gateway on port 8080, it is an interface
+preview, not a real device session. Documentation-only updates do not change the skin version.
+
+See [customization register](https://github.com/ethan-verse/liquid-aqua-skin/blob/feat/simplified-chinese/CUSTOMIZATIONS.zh-CN.md),
+[test guide](https://github.com/ethan-verse/liquid-aqua-skin/blob/feat/simplified-chinese/tools/test/README.md),
+[Chinese change history](docs/CHANGELOG.zh-CN.md) and [Releases](https://github.com/ethan-verse/liquid-aqua-skin/releases).
+Visual and functional checks use mocked gateways; do not read them as Android/BLE
+end-to-end acceptance. Credit for the original skin and upstream features belongs
+to SongPaul and the upstream contributors; this repository maintains the fork's own customizations.
