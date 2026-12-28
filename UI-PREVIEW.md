@@ -179,3 +179,9 @@ and checks actual glyph ink against the original regular face for all three
 display aliases, including canvas. Compact 1 and fixed-width live readings
 remain correct. 44 ESP UI checks and 98 light/dark page states pass in the
 mocked gateway; required i18n/yield/sleep checks pass. No hardware writes.
+
+Latest theme assignment: move the warm orange/yellow VU face to NIGHT mode,
+including dark numerals/ticks for legibility on its bright face. Restore light
+mode to the released zh.9 same-surface/local-warm-light treatment. Keep the
+26px scale circle, one-sided recess, and all-page heavy dot numerals. This
+supersedes the light-amber study above; still an unpublished preview.
