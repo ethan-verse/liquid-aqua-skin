@@ -11,9 +11,9 @@ html body #monPage .mon-gauge.dial {
 html body.night .app .gauge.dial,
 html body.night #monPage .mon-gauge.dial {
   background:
-    radial-gradient(ellipse at 50% 112%, #fff5a6 0%, #ffea76e6 23%, #ffc14d59 53%, transparent 78%),
-    linear-gradient(180deg, #93632c 0%, #dca350 11%, #f3ba5a 28%, #ffcf6b 60%, #ffe89a 100%);
-  box-shadow: inset 0 3px 7px #51321665, inset 0 -1px 2px #fff2b3;
+    radial-gradient(ellipse at 50% 112%, #e1b56880 0%, #d7a6584d 23%, #bc853127 53%, transparent 78%),
+    linear-gradient(180deg, #3c2c1c 0%, #684521 14%, #80542a 32%, #95632f 64%, #a87a38 100%);
+  box-shadow: inset 0 3px 7px #24180db3, inset 0 -1px 2px #e2b77250;
 }
 html body .app .gauge.dial::after,
 html body #monPage .mon-gauge.dial::after {
@@ -54,18 +54,18 @@ html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.li
 }
 html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:var(--ink-soft)}
 html body.night :is(.gauge.dial, #monPage .mon-gauge.dial)::after {
-  box-shadow: inset 0 2px 6px #51321640, inset 0 1px 1px #fff2b36b;
+  box-shadow: inset 0 2px 6px #24180d80, inset 0 1px 1px #e2b77240;
 }
 html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val,
 html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val .u {
-  color: #302e2a;
-  text-shadow: none;
+  color: #fff3da;
+  text-shadow: 0 1px 2px #33200c80;
 }
-html body.night :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {stroke:#51422b;opacity:.65}
-html body.night :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:#5b5750}
-/* Amber face uses dark markings and saturated needles in the night housing. */
-html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial).m-pressure {--mc:#8b5a2b}
-html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial).m-flow {--mc:#2f9fd6}
+html body.night :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {stroke:#f6d8a1;opacity:.5}
+html body.night :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:#ffebc8}
+/* Muted amber glass with pale readings; pressure and flow retain their hues. */
+html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial).m-pressure {--mc:#e5b578}
+html body.night :is(.app .gauge.dial, #monPage .mon-gauge.dial).m-flow {--mc:#5cc4f0}
 html body.night :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-b3 {stroke:#e11d48}
 html body.no-fx :is(.gauge.dial, #monPage .mon-gauge.dial) {
   box-shadow: none;

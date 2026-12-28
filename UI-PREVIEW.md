@@ -185,3 +185,9 @@ including dark numerals/ticks for legibility on its bright face. Restore light
 mode to the released zh.9 same-surface/local-warm-light treatment. Keep the
 26px scale circle, one-sided recess, and all-page heavy dot numerals. This
 supersedes the light-amber study above; still an unpublished preview.
+
+Latest night refinement: lower the VU face brightness to a muted brown/amber
+graduation and a restrained lower lamp pool. Readings, units and scale labels
+are pale warm white; lit pressure/flow marks remain warm amber/blue. Main and
+monitor match. Light theme and all previous numeral/scale-control changes
+are unchanged. Still unreleased; no device interaction.
