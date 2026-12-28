@@ -191,3 +191,8 @@ graduation and a restrained lower lamp pool. Readings, units and scale labels
 are pale warm white; lit pressure/flow marks remain warm amber/blue. Main and
 monitor match. Light theme and all previous numeral/scale-control changes
 are unchanged. Still unreleased; no device interaction.
+
+Release promotion: user approved the final muted night / light same-surface
+assignment, pale night numerals, 26px one-sided scale recess and all-heavy
+dot faces for 1.261.1-zh.10. Maintained in feat/simplified-chinese. Earlier
+colour iterations above are historical and not the release design.

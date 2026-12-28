@@ -11,7 +11,7 @@ ESP/Bookoo primary-scale discovery; do not re-enable auxiliary holds or grinder
 registration/sync when merging upstream. Preserve historical data. Run the
 `brewingdevices`, `pluginscale` and `connretry` browser suites for this scope.
 
-- Maintain `feat/simplified-chinese` in `ethan-yangcheng/liquid-aqua-skin`.
+- Maintain `feat/simplified-chinese` in `ethan-verse/liquid-aqua-skin`.
   Do not switch the installation/update source back to upstream or open/reopen
   upstream PRs unless explicitly requested.
 - Preserve C01–C05: built-in Simplified Chinese and localized AI prompts;
@@ -51,13 +51,13 @@ registration/sync when merging upstream. Preserve historical data. Run the
 - Preserve C13: the approved Hi-Fi light/dark finish, recessed enclosures, raised
   controls, flat gear/clock SVGs, confirmed-state sleep control and segmented battery.
   Bundle component-finish.css, hifi-finish.css, retro-gauge-lighting.css and dot-numbers-compact.woff in the
-  offline cache. Static numerals use compact 1; live readings retain equal-width
-  heavy dots. Run hifi-audit.cjs and component-preview.cjs for visual changes.
+  offline cache. All dot numerals use real heavy glyphs. Static numerals retain compact 1; live readings retain equal-width
+  heavy dots. Keep the 15px threshold and letter/unit fallback. Run hifi-audit.cjs and component-preview.cjs for visual changes.
 - Preserve C14: connected primary ESP alone gets penetration + total time, with
   weight retained. Other/disconnected scales keep one clock. esp-timing.js reads
   plugin >=0.2.1 status only, checks device/cycle/freshness and cancels stale results.
   Machine/Scale controllers own timer commands. Keep the scale connection slider,
   confirmed red/green round power key, primary preference clear/restore semantics,
-  and all sleep/hold protections. In zh.9 the scale control is a 32px recessed red/green circle with the connected scale name; preserve its connection semantics. The light dial uses the main surface colour with local warm lighting; the AFC value has a read-only red/green mode/status lens. Run esp-timing.cjs, scale-switch.cjs and the
+  and all sleep/hold protections. In zh.10 the scale control is a 26px recessed red/green circle with a single upper-left inset shadow, an unshaded central lens and the connected scale name; preserve its connection semantics. The light dial uses the main surface colour with local warm lighting; night dials use muted amber with pale readings; the AFC value has a read-only red/green mode/status lens. Run esp-timing.cjs, scale-switch.cjs and the
   light/dark esp-timing-browser.cjs checks; cache/package esp-timing.js.
 - Preserve user edits and credentials; do not print API keys or device secrets.
