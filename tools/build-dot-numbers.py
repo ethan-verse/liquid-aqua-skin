@@ -48,7 +48,7 @@ def build(heavy=False, compact=False):
         glyphs[names[c]]=pen.glyph()
         metrics[names[c]]=(200 if c=='.' else 240 if c==':' else 560,14 if heavy else 21)
         if compact and c == '1':
-            metrics[names[c]] = (300, 21)
+            metrics[names[c]] = (300, 14 if heavy else 21)
     fb=FontBuilder(1000,isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap({**{ord(c):n for c,n in names.items()},0x2212:names['-']})
@@ -76,4 +76,4 @@ def build(heavy=False, compact=False):
 if __name__=='__main__':
     build()
     build(heavy=True)
-    build(compact=True)
+    build(heavy=True, compact=True)

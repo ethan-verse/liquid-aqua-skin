@@ -210,13 +210,13 @@ html body .app .weight-row .ws-name{position:static;width:auto;height:auto;overf
 html body .app .weight-row .ws-name .rd-dot{display:none}
 html body .app .weight-row .ws-name .ws-t{display:block;overflow:hidden;text-overflow:ellipsis}
 html body .app .weight-row:not(.scale-connected) .ws-name{display:none}
-html body .app #wsConnect{position:relative;display:block;flex:none;width:32px;min-width:32px;height:32px;border:1px solid var(--finish-edge);border-radius:50%;padding:0;background:var(--hifi-face);box-shadow:var(--hifi-inset);overflow:visible;grid-column:1;grid-row:1 / span 2}
-html body .app #wsConnect::before{content:'';position:absolute;inset:-6px;border-radius:50%}
-html body .app #wsConnect>span{position:absolute;inset:7px;width:auto;height:auto;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d97567,#aa3f35);box-shadow:inset 1px 2px 3px #0005,0 1px 1px var(--hifi-lit);transform:none;transition:background .2s}
+html body .app #wsConnect{position:relative;display:block;flex:none;width:26px;min-width:26px;height:26px;border:1px solid var(--finish-edge);border-radius:50%;padding:0;background:var(--hifi-face);box-shadow:inset 3px 3px 4px var(--hifi-shade);overflow:visible;grid-column:1;grid-row:1 / span 2}
+html body .app #wsConnect::before{content:'';position:absolute;inset:-9px;border-radius:50%}
+html body .app #wsConnect>span{position:absolute;inset:5px;width:auto;height:auto;border:0;border-radius:50%;background:#ba5145;box-shadow:none;transform:none;transition:background .2s}
 html body .app #wsConnect.scale-on{background:var(--hifi-face)}
-html body .app #wsConnect.scale-on>span{background:radial-gradient(circle at 35% 30%,#5ac98c,#21835a);transform:none}
+html body .app #wsConnect.scale-on>span{background:#2caa74;transform:none}
 html body .app #wsConnect:disabled{cursor:default;opacity:.65}
-html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:2px;padding-left:0;padding-right:0}
+html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:2px;padding-left:0;padding-right:0}
 html body .app .weight-row .lt-val{grid-column:2;grid-row:2;min-width:0;gap:4px;justify-content:flex-end}
 html body .app .weight-row .weight-num{font-size:29px;letter-spacing:0}
 html body .app .weight-row .weight-num.xlong{font-size:24px}

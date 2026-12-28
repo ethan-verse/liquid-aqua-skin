@@ -2,10 +2,9 @@
 html body .app .gauge.dial,
 html body #monPage .mon-gauge.dial {
   background:
-    radial-gradient(ellipse at 50% 110%, #fffbe6db 0%, #ffe5a666 17%, #ffd0811a 33%, transparent 54%),
-    radial-gradient(ellipse at 50% 3%, #fffbea80 0%, #ffebb52e 20%, transparent 47%),
-    var(--hifi-face);
-  box-shadow: inset 0 2px 6px var(--hifi-shade), inset 0 -1px 2px var(--hifi-lit);
+    radial-gradient(ellipse at 50% 112%, #fff5a6 0%, #ffea76e6 23%, #ffc14d59 53%, transparent 78%),
+    linear-gradient(180deg, #93632c 0%, #dca350 11%, #f3ba5a 28%, #ffcf6b 60%, #ffe89a 100%);
+  box-shadow: inset 0 3px 7px #51321665, inset 0 -1px 2px #fff2b3;
   isolation: isolate;
 }
 html body.night .app .gauge.dial,
@@ -41,7 +40,7 @@ html body :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {
 html body :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {
   fill: #695838;
 }
-/* Light mode: the main interface surface, with local lamp pools only. */
+/* Light mode: amber VU lighting, a shaded upper rim and pale yellow base. */
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial)::after {
   background:
     linear-gradient(155deg, #ffffff24 0%, #ffffff06 37%, transparent 38%);
@@ -50,7 +49,7 @@ html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial)::after {
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val,
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val .u {color:var(--ink);text-shadow:none}
 html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {
-  stroke: var(--ink-mute);
+  stroke: #51422b;
   opacity: .65;
 }
 html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:var(--ink-soft)}

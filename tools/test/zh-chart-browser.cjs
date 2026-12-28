@@ -42,11 +42,13 @@ const previewBase=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4179';
   await page.waitForFunction(()=>document.getElementById('doseInVal').classList.contains('dot-number'));
   await page.evaluate(()=>document.fonts.load('24px "Liquid Dot Numbers"','0123456789.:'));
   await page.evaluate(()=>document.fonts.load('40px "Liquid Dot Numbers Heavy"','0123456789.:'));
-  const boldInk=await page.evaluate(()=>{
+  const boldInk=await page.evaluate(async()=>{
+    const reference=new FontFace('Liquid Dot Numbers Reference','url(dot-numbers.woff)');await reference.load();document.fonts.add(reference);
+    await document.fonts.load('64px "Liquid Dot Numbers Compact"','8');
     function ink(f){const cv=document.createElement('canvas');cv.width=120;cv.height=120;const c=cv.getContext('2d');c.font='64px "'+f+'"';c.fillText('8',20,90);const p=c.getImageData(0,0,120,120).data;let n=0;for(let i=3;i<p.length;i+=4)n+=p[i];return n;}
-    return ink('Liquid Dot Numbers Heavy')/ink('Liquid Dot Numbers');
+    return ['Liquid Dot Numbers','Liquid Dot Numbers Heavy','Liquid Dot Numbers Compact'].map(f=>ink(f)/ink('Liquid Dot Numbers Reference'));
   });
-  assert.ok(boldInk>1.15,'the heavy font has visibly thicker dots, not just a CSS weight declaration');
+  assert.ok(boldInk.every(r=>r>1.15),'all display faces have visibly thicker dots than the original regular reference');
   const dotCheck=await page.evaluate(async()=>{
    const result={loaded:document.fonts.check('24px "Liquid Dot Numbers"','100.0'),small:getComputedStyle(document.querySelector('.brand .hdr-clock')).fontFamily,
     large:getComputedStyle(document.getElementById('doseInVal')).fontFamily,unit:getComputedStyle(document.getElementById('doseInUnit')).fontFamily};

@@ -1,8 +1,9 @@
-/* Local numeric-only faces: all pages use the 15px threshold. Smaller numbers
+/* All numeric faces use real heavy round dots; static 1 remains compact.
+   Local numeric-only faces: all pages use the 15px threshold. Smaller numbers
    retain their base family; letters and unit symbols always use fallback. */
 @font-face{
   font-family:'Liquid Dot Numbers';font-style:normal;font-weight:100 900;
-  font-display:swap;src:url('dot-numbers.woff') format('woff');
+  font-display:swap;src:url('dot-numbers-heavy.woff') format('woff');
   unicode-range:U+002D-002E,U+0030-003A,U+2212;
 }
 @font-face{

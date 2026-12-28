@@ -158,3 +158,24 @@ Release promotion: user approved the final same-surface/local-light design for
 1.261.1-zh.9. It is now maintained in feat/simplified-chinese. Earlier colour
 experiments above are historical; the final runtime uses the same light surface
 as the main shell, with local warm pools, and the existing dark amber face.
+
+## Amber face and bold numeric study (unreleased)
+
+Branch `feat/amber-dials-bold-numerals`, based on released 1.261.1-zh.9.
+Light dials use the supplied VU reference's warm brown upper rim, orange-amber
+face and pale yellow lower light; night lighting is unchanged. The scale
+control shrinks to 26px (44px extended touch area), with one upper-left inset
+shadow on the whole recess, and no shadow or gradient on the central red/green
+lens. Connection actions and guards remain unchanged.
+
+All numeric display faces now use real heavy round dots: DOM and SVG use the
+heavy compact face (1 advance 300); canvas/general fixed-width alias uses the
+existing heavy face (digits advance 560). The >=15px threshold, small-font
+exception and Chinese/letter/unit fallback stay unchanged. The original thin
+font remains only as a historical test reference. No added font filename or
+cache dependency. No release or tablet changes.
+Validation: the all-page numeric audit finds no missing >=15px numeric faces
+and checks actual glyph ink against the original regular face for all three
+display aliases, including canvas. Compact 1 and fixed-width live readings
+remain correct. 44 ESP UI checks and 98 light/dark page states pass in the
+mocked gateway; required i18n/yield/sleep checks pass. No hardware writes.

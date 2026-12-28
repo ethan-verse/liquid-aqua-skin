@@ -33,11 +33,12 @@ for(const theme of ['dark','light']){
  await link.evaluate(e=>e.disabled=false);await p.waitForTimeout(150);
  await p.locator('.live>.gauges').screenshot({path:path.join(out,theme+'-after.png')});
  await p.screenshot({path:path.join(out,theme+'-main.png'),fullPage:true});
+ await p.locator('#weightTap').screenshot({path:path.join(out,theme+'-scale-control.png')});
  const info=await p.locator('.live .gauge').first().evaluate(e=>({background:getComputedStyle(e).backgroundImage,glass:getComputedStyle(e,'::after').pointerEvents,value:e.innerText}));
  if(!info.background.includes('radial-gradient')||info.glass!=='none'||!info.value.includes('6.4'))throw Error(JSON.stringify(info));
  await p.evaluate(()=>{
  const cn=document.getElementById('wsConnect'),nm=document.getElementById('wsName');
- const c=getComputedStyle(cn);if(c.width!==c.height||!c.boxShadow.includes('inset'))throw Error('Scale control relief');
+ const c=getComputedStyle(cn);if(c.width!=='26px'||c.height!=='26px'||!c.boxShadow.includes('inset')||getComputedStyle(cn.firstElementChild).boxShadow!=='none')throw Error('Scale control size or one-sided relief');
  if(getComputedStyle(nm).display==='none'||!nm.textContent.includes('BM-ESP'))throw Error('Scale name missing');
  const s={plugin:{},enabled:true,machines:{'s:preview':{programs:{},overrides:{}}},target:{serial:'preview'},calibrationWritesAllowed:true,profile:{title:'甜甜萃',mode:'auto'}};
  if(!afcLineHtml(s,'甜甜萃').includes('afc-state-light on'))throw Error('Auto green missing');
