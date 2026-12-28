@@ -196,3 +196,8 @@ Release promotion: user approved the final muted night / light same-surface
 assignment, pale night numerals, 26px one-sided scale recess and all-heavy
 dot faces for 1.261.1-zh.10. Maintained in feat/simplified-chinese. Earlier
 colour iterations above are historical and not the release design.
+
+Final published steering for zh.11: restore the bright gold amber NIGHT face
+with dark readings/tick labels from commit 7605426, per the user's screenshot.
+Light stays same-surface/local-light. Keep heavy dots and the 26px recessed
+scale control. The muted/pale-reading zh.10 study above is superseded.

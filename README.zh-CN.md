@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-verse` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.10**。
+本分支由 `ethan-verse` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.11**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -20,6 +20,9 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 沿用 `liquid-aqua` 皮肤 ID，更新现有 Liquid Aqua，不额外创建一份皮肤。之后的中文更新与修复统一维护在 `feat/simplified-chinese` 分支；更新需要先由维护者同步并测试，不会自动跟随上游。
 
 ## 本次更新
+
+- **1.261.1-zh.11**：按用户最终截图，深色压力／流量表恢复亮金黄色背光及深色数字、单位和刻度数字；主界面、全屏萃取同步。浅色保持主界面同底色和局部暖光；26px 单侧内凹圆灯、全点阵实际粗体、紧凑 `1` 与此前汉化和所有业务改进保持。沿用 `liquid-aqua` ID，更新后重新加载，无需重装。
+- ESP 跟随休眠属于独立插件 **0.3.0** 的功能，需单独更新插件；皮肤不内置 ESP 插件，也不重复发送休眠命令。
 
 - **1.261.1-zh.10**：深色压力／流量表采用压暗的棕琥珀背光，数字、单位与刻度数字使用浅暖白；浅色保持与主界面相同底色及局部暖光。秤连接圆灯缩为 26px，整个圆面仅左上侧内凹阴影，中央红绿灯面纯色无阴影。所有点阵数字改为实际粗字形，保留静态 `1` 的紧凑间距、实时等宽及小于 15px 的原字体例外。保持此前汉化、AFC 状态灯、ESP 双计时和连接／休眠保护。九组 Node、194 项中英文功能回归通过；预览阶段 98 页面状态、44 项 ESP UI 和跨页面字体检查通过，均为模拟网关验证。
 - GitHub 用户名已变更为 `ethan-verse`，本地 remote、内置仓库回退值和安装说明使用新地址。已安装皮肤记录的旧来源保持原样，仍可通过 GitHub 跳转更新；不为改名而卸载或重装。皮肤 ID 继续为 `liquid-aqua`。
