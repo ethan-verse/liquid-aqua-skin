@@ -236,9 +236,9 @@ html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater).active{box-s
 html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater).active::after{content:none}
 html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater):is(.on,.active) .ab-sum{color:var(--ink-soft)}
 
-/* Match the scale's 20px panel hole; disconnected header devices stay dim. */
-html body .app #btnConnect .cglyph::after{width:20px;height:20px;border:0;border-radius:50%;background:#666a78;box-shadow:inset 2px 3px 4px #0006}
-html body .app #btnConnect .cglyph.up::after{background:#2caa74;box-shadow:inset 2px 3px 4px #0006}
+/* Header keeps its original small lamps, with the same ring-free hole finish. */
+html body .app #btnConnect .cglyph::after{width:8px;height:8px;border:0;border-radius:50%;background:#666a78;box-shadow:inset 1px 1.5px 2px #0006}
+html body .app #btnConnect .cglyph.up::after{background:#2caa74;box-shadow:inset 1px 1.5px 2px #0006}
 
 /* Calibration lens reports automatic mode, never just a stored multiplier. */
 .afc-state-light{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;border:1px solid var(--finish-edge);background:radial-gradient(circle at 35% 25%,#d97567,#aa3f35);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low);vertical-align:middle}
