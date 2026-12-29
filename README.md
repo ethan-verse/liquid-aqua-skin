@@ -10,7 +10,7 @@ custom Hi-Fi light/dark themes, brewing-scale controls and the features describe
 | --- | --- |
 | Repository | [ethan-verse/liquid-aqua-skin](https://github.com/ethan-verse/liquid-aqua-skin) |
 | Installation branch | **feat/simplified-chinese** |
-| Current maintained release | **1.261.1-zh.11** |
+| Current maintained release | **1.261.1-zh.12** |
 | Upstream baseline | v1.261.1, commit 4914793 |
 | Permanent skin ID | liquid-aqua |
 | Downloads | [Latest maintained release](https://github.com/ethan-verse/liquid-aqua-skin/releases/latest) |
@@ -22,7 +22,7 @@ Upstream releases do not automatically include this fork's customizations.
 ## What this edition provides
 
 - Built-in Simplified Chinese alongside English and Korean; Chinese does not require AI or an API key.
-- Ivory light panels; dark panels with bright gold backlit pressure/flow dials and dark readings in zh.11. Recessed panels, tactile keys, flat icons, local device photos and segmented battery indication.
+- Ivory light panels with a bottom-centre white lamp in each dial; dark panels with bright gold backlit pressure/flow dials and dark readings in zh.11. Recessed panels, tactile keys, flat icons, local device photos and segmented battery indication.
 - Real heavy round-dot numerals at 15px and above, compact static 1 spacing and equal-width live readings. Smaller numerals, labels and units retain their normal fonts.
 - Only the **machine and brewing scale** in the device area. Dosing-scale/grinder setup and grinder-plugin recommendations are removed from this fork.
 - Independent remembered target yield for each profile, plus directional half-gram alignment for yield adjustment buttons.
@@ -48,7 +48,7 @@ installation are managed by Decaid, not replaced by the skin.
 
 ### Release installation and updates
 
-For a ZIP install, use the release asset `liquid-aqua-1.261.1-zh.11.zip`, not GitHub's
+For a ZIP install, use the release asset `liquid-aqua-1.261.1-zh.12.zip`, not GitHub's
 Source code archive and not index.html alone. The skin includes local CSS, scripts,
 fonts and images that must be installed together.
 
