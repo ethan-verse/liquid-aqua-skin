@@ -32,8 +32,8 @@ test('connected ESP is red-scale photo with two green lights; discovery is dark'
  T.ok(T.el('#cgMachine').classList.contains('up'),'machine green');
  T.ok(T.el('#cgScale').classList.contains('up'),'scale green');
  T.eq(T.css(T.el('#cgScale .cg-dot'),'display'),'none','no large circle behind photo');
- T.eq(getComputedStyle(T.el('#cgScale'),'::after').backgroundColor,'rgb(37, 196, 123)','small green lamp');
- T.eq(getComputedStyle(T.el('#cgScale'),'::after').width,'8px','small lamp size');
+ T.eq(getComputedStyle(T.el('#cgScale'),'::after').backgroundColor,'rgb(44, 170, 116)','green panel hole');
+ T.eq(getComputedStyle(T.el('#cgScale'),'::after').width,'20px','matched device hole size');
  bdFixture('esp',false);
  T.ok(!T.el('#cgMachine').classList.contains('up')&&!T.el('#cgScale').classList.contains('up'),'discovered devices stay dark');
  T.ok(T.el('#cgScale img').src.indexOf('timemore-esp.png')>=0,'selected ESP survives disconnect');

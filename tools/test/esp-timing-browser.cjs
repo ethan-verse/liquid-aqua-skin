@@ -31,7 +31,7 @@ const ESP='plugin:timemore-esp.reaplugin:esp:AA:BB';
   await p.waitForFunction(()=>document.getElementById('espPenTime').textContent==='0:04');
   assert.equal(await p.locator('#timerBig').textContent(),'0:04');checks++;
   assert(await p.evaluate(()=>['btnShot','btnSteam','btnFlush','btnWater'].every(id=>{var e=document.getElementById(id),original=e.className;e.classList.add('on');e.classList.remove('active');var a=getComputedStyle(e),bg=a.backgroundColor,raised=a.boxShadow;e.classList.add('active');var b=getComputedStyle(e),ok=b.backgroundColor===bg&&b.backgroundImage==='none'&&b.boxShadow.includes('inset')&&b.boxShadow!==raised;e.className=original;return ok;})),'workflow selection and running use neutral raised/inset finish');
-  assert.deepEqual(await p.locator('#wsConnect').evaluate(e=>{var c=getComputedStyle(e);return [c.width,c.height];}),['26px','26px']);
+  assert.deepEqual(await p.locator('#wsConnect').evaluate(e=>{var c=getComputedStyle(e);return [c.width,c.height];}),['20px','20px']);
   await p.evaluate(()=>{state.scaleWeight=100;updateScaleUI();});
   assert(await p.evaluate(()=>{var a=document.getElementById('weightTap').getBoundingClientRect(),b=document.querySelector('#weightTap .lt-val').getBoundingClientRect();return b.right<=a.right+1&&b.left>=document.getElementById('wsConnect').getBoundingClientRect().right;}),'100g fits beside switch');checks++;
   assert.equal(await p.evaluate(()=>{var original=doTare,count=0;doTare=()=>count++;document.querySelector('#wsConnect span').dispatchEvent(new MouseEvent('click',{bubbles:true}));doTare=original;return count;}),0,'disabled switch never bubbles into tare');

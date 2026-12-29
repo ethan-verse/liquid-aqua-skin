@@ -210,13 +210,13 @@ html body .app .weight-row .ws-name{position:static;width:auto;height:auto;overf
 html body .app .weight-row .ws-name .rd-dot{display:none}
 html body .app .weight-row .ws-name .ws-t{display:block;overflow:hidden;text-overflow:ellipsis}
 html body .app .weight-row:not(.scale-connected) .ws-name{display:none}
-html body .app #wsConnect{position:relative;display:block;flex:none;width:26px;min-width:26px;height:26px;border:0;border-radius:50%;padding:0;background:#ba5145;box-shadow:none;overflow:visible;grid-column:1;grid-row:1 / span 2}
-html body .app #wsConnect::before{content:'';position:absolute;inset:-9px;border-radius:50%}
-html body .app #wsConnect>span{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:50%;background:inherit;box-shadow:inset 3px 4px 5px #0006;transform:none;transition:background .2s}
+html body .app #wsConnect{position:relative;display:block;flex:none;width:20px;min-width:20px;height:20px;border:0;border-radius:50%;padding:0;background:#ba5145;box-shadow:none;overflow:visible;grid-column:1;grid-row:1 / span 2}
+html body .app #wsConnect::before{content:'';position:absolute;inset:-12px;border-radius:50%}
+html body .app #wsConnect>span{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:50%;background:inherit;box-shadow:inset 2px 3px 4px #0006;transform:none;transition:background .2s}
 html body .app #wsConnect.scale-on{background:#2caa74}
 html body .app #wsConnect.scale-on>span{background:inherit;transform:none}
 html body .app #wsConnect:disabled{cursor:default;opacity:.65}
-html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:2px;padding-left:0;padding-right:0}
+html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:2px;padding-left:0;padding-right:0}
 html body .app .weight-row .lt-val{grid-column:2;grid-row:2;min-width:0;gap:4px;justify-content:flex-end}
 html body .app .weight-row .weight-num{font-size:29px;letter-spacing:0}
 html body .app .weight-row .weight-num.xlong{font-size:24px}
@@ -236,9 +236,9 @@ html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater).active{box-s
 html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater).active::after{content:none}
 html body .app .hdr-aux :is(#btnShot,#btnSteam,#btnFlush,#btnWater):is(.on,.active) .ab-sum{color:var(--ink-soft)}
 
-/* Small device lenses sit in a recessed socket, without a photo halo. */
-html body .app #btnConnect .cglyph::after{background:radial-gradient(circle at 35% 25%,#858991,#545965);background-color:#666a78;border:1px solid var(--finish-edge);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
-html body .app #btnConnect .cglyph.up::after{background:radial-gradient(circle at 35% 25%,#63d69a,#209968);background-color:#25c47b;box-shadow:inset 1px 2px 3px #0005,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low)}
+/* Match the scale's 20px panel hole; disconnected header devices stay dim. */
+html body .app #btnConnect .cglyph::after{width:20px;height:20px;border:0;border-radius:50%;background:#666a78;box-shadow:inset 2px 3px 4px #0006}
+html body .app #btnConnect .cglyph.up::after{background:#2caa74;box-shadow:inset 2px 3px 4px #0006}
 
 /* Calibration lens reports automatic mode, never just a stored multiplier. */
 .afc-state-light{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;border:1px solid var(--finish-edge);background:radial-gradient(circle at 35% 25%,#d97567,#aa3f35);box-shadow:inset 1px 2px 3px #0006,0 1px 1px var(--hifi-lit),0 0 0 2px var(--hifi-low);vertical-align:middle}
