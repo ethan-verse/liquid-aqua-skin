@@ -40,26 +40,25 @@ html body :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {
 html body :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {
   fill: #695838;
 }
-/* Light-mode study: softly backlit olive-cream VU paper and charcoal markings. */
+/* Light-mode study: matching skin surface with one white lamp at bottom centre. */
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) {
   background:
-    radial-gradient(ellipse at 50% 105%, #fffbd5a6 0%, #eee9b34d 30%, transparent 65%),
-    radial-gradient(ellipse at 50% 18%, #f4f0c940 0%, transparent 61%),
-    linear-gradient(180deg, #9d995e 0%, #c1be86 14%, #d4d1a0 42%, #dedbb0 72%, #b5b17b 100%);
-  box-shadow: inset 0 3px 7px #55522b4d, inset 0 -1px 2px #fff8d08c;
+    radial-gradient(ellipse at 50% 105%, #fffffff2 0%, #ffffff99 18%, #ffffff33 37%, transparent 62%),
+    var(--hifi-face);
+  box-shadow: inset 0 2px 6px var(--hifi-shade), inset 0 -1px 2px var(--hifi-lit);
 }
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial)::after {
   background:
     linear-gradient(155deg, #ffffff24 0%, #ffffff06 37%, transparent 38%);
-  box-shadow: inset 0 2px 6px #55522b26, inset 0 1px 1px #fffbd080;
+  box-shadow: inset 0 2px 6px #302e2a18, inset 0 1px 1px var(--hifi-lit);
 }
 html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val,
-html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val .u {color:#303528;text-shadow:none}
+html body:not(.night) :is(.app .gauge.dial, #monPage .mon-gauge.dial) .gauge-val .u {color:var(--ink);text-shadow:none}
 html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-sp:not(.lit) {
-  stroke: #3f4430;
-  opacity: .72;
+  stroke: var(--ink-mute);
+  opacity: .65;
 }
-html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:#3f4430}
+html body:not(.night) :is(.gauge.dial, #monPage .mon-gauge.dial) .fan-end {fill:var(--ink-soft)}
 html body.night :is(.gauge.dial, #monPage .mon-gauge.dial)::after {
   box-shadow: inset 0 2px 6px #51321640, inset 0 1px 1px #fff2b36b;
 }
