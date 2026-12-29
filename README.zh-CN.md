@@ -9,7 +9,7 @@
 | --- | --- |
 | 仓库 | [ethan-verse/liquid-aqua-skin](https://github.com/ethan-verse/liquid-aqua-skin) |
 | 安装／更新分支 | **feat/simplified-chinese** |
-| 当前维护版 | **1.261.1-zh.11** |
+| 当前维护版 | **1.261.1-zh.12** |
 | 已同步上游 | v1.261.1，提交 4914793 |
 | 固定皮肤 ID | liquid-aqua |
 | 安装包 | [最新维护版 Release](https://github.com/ethan-verse/liquid-aqua-skin/releases/latest) |
@@ -20,7 +20,7 @@
 ## 功能一览
 
 - 内置简体中文，保留英文和韩文；汉化不需要 AI 或 API key。
-- 浅色米白同底色与局部暖光；深色采用亮金黄色压力／流量表和深色数字（zh.11）。内凹面板、凸起按钮、平面图标、设备实物图与五段电池。
+- 浅色米白同底色与底部中央柔和白光；深色采用亮金黄色压力／流量表和深色数字（zh.11）。内凹面板、凸起按钮、平面图标、设备实物图与五段电池。
 - 15px 及以上数字使用实际粗点阵；静态数字 1 收紧间距，实时读数等宽。小字号、中文与单位保留原字体。
 - 设备区只管理**咖啡机和萃取秤**，本分支移除称粉秤、磨豆机设置及磨豆机插件推荐。
 - 每条曲线独立记忆目标出液量，出液量加减按方向对齐半克刻度。
@@ -44,7 +44,7 @@
 
 ### Release 安装与日常更新
 
-手动安装使用附件 `liquid-aqua-1.261.1-zh.11.zip`，不要用 GitHub 自动生成的 Source code 包，也不要只复制 index.html。
+手动安装使用附件 `liquid-aqua-1.261.1-zh.12.zip`，不要用 GitHub 自动生成的 Source code 包，也不要只复制 index.html。
 此维护版还依赖本地 CSS、JS、字体和图片，必须完整安装。
 
 已安装维护版：**Decaid → Web Interface → 右上角菜单 → Check for updates**，完成后重新加载皮肤。
