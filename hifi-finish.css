@@ -205,16 +205,16 @@ html body .app #btnSleep.machine-awake{color:#27996a}
 html body .app #btnSleep::before,html body .app #btnSleep.machine-awake::before{content:none}
 html body .app #btnSleep::after,html body .app #btnSleep.machine-awake::after{content:'';top:auto;bottom:8px;left:calc(50% - 6px);width:12px;height:3px;border:0;border-radius:3px;background:currentColor;transform:none;box-shadow:none}
 html body .app #btnSleep .flat-power{display:block;margin:auto;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* Recessed circular scale control; name follows the confirmed connection. */
+/* A hole in the panel reveals the red/green layer beneath, without a ring. */
 html body .app .weight-row .ws-name{position:static;width:auto;height:auto;overflow:hidden;clip-path:none;white-space:nowrap;grid-column:2;grid-row:1;min-width:0;font-size:12px;line-height:16px;text-align:right;color:var(--ink-soft)}
 html body .app .weight-row .ws-name .rd-dot{display:none}
 html body .app .weight-row .ws-name .ws-t{display:block;overflow:hidden;text-overflow:ellipsis}
 html body .app .weight-row:not(.scale-connected) .ws-name{display:none}
-html body .app #wsConnect{position:relative;display:block;flex:none;width:26px;min-width:26px;height:26px;border:1px solid var(--finish-edge);border-radius:50%;padding:0;background:var(--hifi-face);box-shadow:inset 3px 3px 4px var(--hifi-shade);overflow:visible;grid-column:1;grid-row:1 / span 2}
+html body .app #wsConnect{position:relative;display:block;flex:none;width:26px;min-width:26px;height:26px;border:0;border-radius:50%;padding:0;background:#ba5145;box-shadow:none;overflow:visible;grid-column:1;grid-row:1 / span 2}
 html body .app #wsConnect::before{content:'';position:absolute;inset:-9px;border-radius:50%}
-html body .app #wsConnect>span{position:absolute;inset:5px;width:auto;height:auto;border:0;border-radius:50%;background:#ba5145;box-shadow:none;transform:none;transition:background .2s}
-html body .app #wsConnect.scale-on{background:var(--hifi-face)}
-html body .app #wsConnect.scale-on>span{background:#2caa74;transform:none}
+html body .app #wsConnect>span{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:50%;background:inherit;box-shadow:inset 3px 4px 5px #0006;transform:none;transition:background .2s}
+html body .app #wsConnect.scale-on{background:#2caa74}
+html body .app #wsConnect.scale-on>span{background:inherit;transform:none}
 html body .app #wsConnect:disabled{cursor:default;opacity:.65}
 html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:2px;padding-left:0;padding-right:0}
 html body .app .weight-row .lt-val{grid-column:2;grid-row:2;min-width:0;gap:4px;justify-content:flex-end}
