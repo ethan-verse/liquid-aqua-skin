@@ -33,9 +33,17 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
    return !meter.contains(lamp)&&getComputedStyle(lamp).width==='7px'&&getComputedStyle(lamp).backgroundColor==='rgb(44, 170, 116)';
   }),'small automatic-status lamp outside the ruler');
   assert.equal(await p.locator('#wsConnect').count(),0);
+  assert.ok(await p.locator('.afcm-labels>span').evaluateAll(es=>es.length===5&&es.every(e=>{
+   const s=getComputedStyle(e),m=new DOMMatrix(s.transform==='none'?undefined:s.transform);
+   return !e.closest('svg')&&!s.fontFamily.includes('Liquid')&&m.a===1&&m.d===1&&m.b===0&&m.c===0;
+  })),'regular HTML labels keep native proportions without scaling');
   assert.ok(await p.locator('#afcmNeedle').evaluate(e=>{const c=getComputedStyle(e,'::before');return c.width==='6px'&&c.height==='6px'&&c.borderRadius==='50%';}),'pointer head is a CSS circle outside the stretched SVG');
   assert.ok(await p.locator('#weightNum').evaluate(e=>getComputedStyle(e).fontFamily.includes('Liquid Dot Numbers Heavy')),'weight uses the timer heavy face');
-  assert.ok(await p.locator('.afcm-labels text').evaluateAll(es=>es.every((e,i)=>!i||es[i-1].getBoundingClientRect().right<e.getBoundingClientRect().left)),'ruler labels do not overlap');
+  assert.ok(await p.locator('.afcm-labels>span').evaluateAll(es=>es.every((e,i)=>!i||es[i-1].getBoundingClientRect().right<e.getBoundingClientRect().left)),'ruler labels do not overlap: '+JSON.stringify(await p.locator('.afcm-labels>span').evaluateAll(es=>es.map(e=>({text:e.textContent,x:e.getBoundingClientRect().x,w:e.getBoundingClientRect().width,font:getComputedStyle(e).fontFamily,size:getComputedStyle(e).fontSize})))));
+  assert.ok(await p.evaluate(()=>{
+   const ruler=document.querySelector('.afcm-ruler').getBoundingClientRect(),positions=[.05,.275,.5,.725,.95];
+   return [...document.querySelectorAll('.afcm-number')].every((e,i)=>{const r=e.getBoundingClientRect();return Math.abs((r.left+r.right)/2-(ruler.left+ruler.width*positions[i]))<.5;});
+  }),'number centres match their ticks independently of signs and percent');
   async function refresh(){await p.evaluate(()=>{Date.now=(()=>{const now=Date.now()+9000;return ()=>now;})();AFC_METER.refresh();});}
   value=.9;status.profile.mode='manual';await refresh();
   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('-10.0%'));
