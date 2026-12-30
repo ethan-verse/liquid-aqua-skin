@@ -25,26 +25,31 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
   await p.addInitScript(()=>{localStorage.setItem('aurora_prefs',JSON.stringify({lang:'zh',fx:true}));window.WebSocket=class{static OPEN=1;constructor(){this.readyState=3}close(){}send(){}};});
   await p.goto(base+'/index.html');await p.waitForTimeout(400);
   await p.evaluate(profile=>{curProfileObj={id:'test',profile};state.connected=true;AFC_METER.refresh();},profile);
-  await p.waitForFunction(()=>document.getElementById('afcmReading').textContent.includes('+5.0%'));
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+5.0%'));
   assert.equal(await p.locator('#afcMeter').getAttribute('data-auto'),'true');
+  assert.equal(await p.locator('#afcmReading,#afcmModeText,.afcm-head').count(),0,'no numeric or mode heading');
+  assert.ok(await p.evaluate(()=>{
+   const lamp=document.getElementById('afcmMode'),meter=document.getElementById('afcMeter');
+   return !meter.contains(lamp)&&getComputedStyle(lamp).width==='7px'&&getComputedStyle(lamp).backgroundColor==='rgb(44, 170, 116)';
+  }),'small automatic-status lamp outside the ruler');
   assert.equal(await p.locator('#wsConnect').count(),0);
   async function refresh(){await p.evaluate(()=>{Date.now=(()=>{const now=Date.now()+9000;return ()=>now;})();AFC_METER.refresh();});}
   value=.9;status.profile.mode='manual';await refresh();
-  await p.waitForFunction(()=>document.getElementById('afcmReading').textContent.includes('-10.0%'));
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('-10.0%'));
   assert.equal(await p.locator('#afcMeter').getAttribute('data-auto'),'false');
-  assert.equal(await p.locator('#afcmModeText').textContent(),'手动');
+  assert.equal(await p.locator('#afcMeter').getAttribute('data-mode'),'手动');
   value=null;status.enabled=false;await refresh();
-  await p.waitForFunction(()=>document.getElementById('afcmReading').textContent==='—');
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading==='—');
   assert.ok(await p.locator('#afcmNeedle').evaluate(e=>e.hasAttribute('hidden')));
-  assert.equal(await p.locator('#afcmModeText').textContent(),'关闭');
+  assert.equal(await p.locator('#afcMeter').getAttribute('data-mode'),'关闭');
   value=1.8;await refresh();
-  await p.waitForFunction(()=>document.getElementById('afcmReading').textContent.includes('+80.0%'));
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+80.0%'));
   assert.equal(await p.locator('#afcmNeedle').getAttribute('transform'),'translate(190 0)');
   // A late response for a previous profile must never populate the new profile.
   value=1.1;hold=new Promise(r=>release=r);await refresh();await p.waitForTimeout(100);
   await p.evaluate(()=>{curProfileObj={id:'new',profile:{title:'New',steps:[]}};AFC_METER.refresh();});
   release();hold=null;await p.waitForTimeout(100);
-  assert.equal(await p.locator('#afcmReading').textContent(),'—');
+  assert.equal(await p.locator('#afcMeter').getAttribute('data-reading'),'—');
   await p.evaluate(()=>{state.connected=false;AFC_METER.refresh();});
   assert.ok(await p.locator('#afcmNeedle').evaluate(e=>e.hasAttribute('hidden')));
   assert.ok(reads.length>0&&reads.every(m=>m==='GET'),'meter never writes');
