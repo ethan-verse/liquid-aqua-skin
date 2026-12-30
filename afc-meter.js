@@ -25,7 +25,7 @@
   document.getElementById('afcmMode').classList.toggle('auto',auto);
   el.setAttribute('data-reading',text);
   var needle=document.getElementById('afcmNeedle');needle.toggleAttribute('hidden',r.x===null);
-  if(r.x!==null)needle.setAttribute('transform','translate('+r.x+' 0)');
+  if(r.x!==null)needle.style.left=(r.x/2)+'%';
   el.title=t('afcTitle')+' · '+modeText;
   el.setAttribute('aria-label',el.title+' · '+text+(r.delta!==null&&Math.abs(r.delta)>20?' (±20%)':''));el.setAttribute('data-auto',String(auto));
  }

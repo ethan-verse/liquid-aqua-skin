@@ -23,7 +23,7 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
    return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
   });
   await p.addInitScript(()=>{localStorage.setItem('aurora_prefs',JSON.stringify({lang:'zh',fx:true}));window.WebSocket=class{static OPEN=1;constructor(){this.readyState=3}close(){}send(){}};});
-  await p.goto(base+'/index.html');await p.waitForTimeout(400);
+  await p.goto(base+'/index.html');await p.waitForFunction(()=>!!window.AFC_METER);
   await p.evaluate(profile=>{curProfileObj={id:'test',profile};state.connected=true;AFC_METER.refresh();},profile);
   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+5.0%'));
   assert.equal(await p.locator('#afcMeter').getAttribute('data-auto'),'true');
@@ -33,6 +33,9 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
    return !meter.contains(lamp)&&getComputedStyle(lamp).width==='7px'&&getComputedStyle(lamp).backgroundColor==='rgb(44, 170, 116)';
   }),'small automatic-status lamp outside the ruler');
   assert.equal(await p.locator('#wsConnect').count(),0);
+  assert.ok(await p.locator('#afcmNeedle').evaluate(e=>{const c=getComputedStyle(e,'::before');return c.width==='6px'&&c.height==='6px'&&c.borderRadius==='50%';}),'pointer head is a CSS circle outside the stretched SVG');
+  assert.ok(await p.locator('#weightNum').evaluate(e=>getComputedStyle(e).fontFamily.includes('Liquid Dot Numbers Heavy')),'weight uses the timer heavy face');
+  assert.ok(await p.locator('.afcm-labels text').evaluateAll(es=>es.every((e,i)=>!i||es[i-1].getBoundingClientRect().right<e.getBoundingClientRect().left)),'ruler labels do not overlap');
   async function refresh(){await p.evaluate(()=>{Date.now=(()=>{const now=Date.now()+9000;return ()=>now;})();AFC_METER.refresh();});}
   value=.9;status.profile.mode='manual';await refresh();
   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('-10.0%'));
@@ -44,7 +47,7 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
   assert.equal(await p.locator('#afcMeter').getAttribute('data-mode'),'关闭');
   value=1.8;await refresh();
   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+80.0%'));
-  assert.equal(await p.locator('#afcmNeedle').getAttribute('transform'),'translate(190 0)');
+  assert.equal(await p.locator('#afcmNeedle').evaluate(e=>e.style.left),'95%');
   // A late response for a previous profile must never populate the new profile.
   value=1.1;hold=new Promise(r=>release=r);await refresh();await p.waitForTimeout(100);
   await p.evaluate(()=>{curProfileObj={id:'new',profile:{title:'New',steps:[]}};AFC_METER.refresh();});
