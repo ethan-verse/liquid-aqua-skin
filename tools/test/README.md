@@ -165,3 +165,5 @@ manual primary-scale connection/preference rollback. `esp-timing-browser.cjs`
 checks the ESP-only dual clock, ordinary-scale fallback, parallel start/frozen
 penetration/machine total, monitor, 100g fit and connection slider in both themes
 and tablet orientations. It captures previews in `output/playwright/esp-timing`.
+
+`gauge-parity-browser.cjs` compares the main and full monitor dials for idle, espresso, steam, flush and hot water in both themes. Temperature replaces the pressure dial during flush/hot water, as before. `brewrecipesync` retains the four brewing cases from upstream `recipesync`; grinder-entry cases remain in the upstream reference suite because this fork removes that UI. See `docs/AUDIT-ui-changes.md` for the release audit and test limitations.

@@ -10,7 +10,7 @@ custom Hi-Fi light/dark themes, brewing-scale controls and the features describe
 | --- | --- |
 | Repository | [ethan-verse/liquid-aqua-skin](https://github.com/ethan-verse/liquid-aqua-skin) |
 | Installation branch | **feat/simplified-chinese** |
-| Current maintained release | **1.261.1-zh.12** |
+| Current maintained release | **1.261.1-zh.13** |
 | Upstream baseline | v1.261.1, commit 4914793 |
 | Permanent skin ID | liquid-aqua |
 | Downloads | [Latest maintained release](https://github.com/ethan-verse/liquid-aqua-skin/releases/latest) |
@@ -22,7 +22,7 @@ Upstream releases do not automatically include this fork's customizations.
 ## What this edition provides
 
 - Built-in Simplified Chinese alongside English and Korean; Chinese does not require AI or an API key.
-- Ivory light panels with a bottom-centre white lamp in each dial; dark panels with bright gold backlit pressure/flow dials and dark readings in zh.11. Recessed panels, tactile keys, flat icons, local device photos and segmented battery indication.
+- Ivory panels with warm stone dials and bottom-centre white lighting; dark panels with bright gold backlit pressure/flow dials and dark readings in zh.11. Recessed panels, tactile keys, flat icons, local device photos and segmented battery indication.
 - Real heavy round-dot numerals at 15px and above, compact static 1 spacing and equal-width live readings. Smaller numerals, labels and units retain their normal fonts.
 - Only the **machine and brewing scale** in the device area. Dosing-scale/grinder setup and grinder-plugin recommendations are removed from this fork.
 - Independent remembered target yield for each profile, plus directional half-gram alignment for yield adjustment buttons.
@@ -48,7 +48,7 @@ installation are managed by Decaid, not replaced by the skin.
 
 ### Release installation and updates
 
-For a ZIP install, use the release asset `liquid-aqua-1.261.1-zh.12.zip`, not GitHub's
+For a ZIP install, use the release asset `liquid-aqua-1.261.1-zh.13.zip`, not GitHub's
 Source code archive and not index.html alone. The skin includes local CSS, scripts,
 fonts and images that must be installed together.
 
@@ -76,10 +76,9 @@ be resolved in Decaid's device panel rather than treated as a graph/UI problem.
 
 The header shows time, segmented battery, machine/scale photos, workflow actions,
 sleep and settings. Photo LEDs are green when connected and dim when disconnected.
-The scale area's smaller recessed round control is green/red for connected/disconnected,
-with the scale name shown after connection. Turning it off clears the preferred-scale
-reconnect selection while remembering the last device for the next manual on action;
-active brewing blocks disconnection through this control.
+The weight area retains the scale name, weight and tare; connection management
+is in the header device panel. Disable preferred-scale reconnect in Settings →
+Scale first if you want a disconnected scale to remain disconnected.
 
 The profile's first load uses its target yield. Your later adjustments are remembered
 by profile ID and restored when switching back. This does not overwrite the profile file.
@@ -176,11 +175,25 @@ wake ESP afterwards; remote BLE wake is not provided.** See the plugin's sleep g
 ## Auto Flow Calibration and the flow calculator
 
 Auto Flow Calibration is a **separate plugin**, not bundled in the skin. Install/load
-it, configure its required machine information, and use **Auto** mode with writes
+it, confirm the current machine is detected (2.1.1 detects the DE1 automatically), and use **Auto** mode with writes
 allowed if you want automatic learning. The profile editor shows the profile's
 calibration value and status; green means automatic mode is available to write,
 red covers manual, disabled, paused or unavailable states. Green does not mean every
 shot must produce an adjustment.
+
+The main tuning window shows the actual machine multiplier relative to ×1.000:
+centre 0 means ×1.000. Plain HTML numerals retain native proportions; signs and
+the percent unit do not shift numeric alignment. The red pointer spans ±20%; an
+out-of-range value pins it to an edge without changing the actual calibration.
+The outside green lamp requires confirmed automatic status for the same machine
+and profile. Tap the window for plugin details. The old duplicate plugin line in
+the recipe controls is suppressed, while editor and plugin settings remain.
+
+The window starts at most one read-only round per 8 seconds and brackets the
+reading with machine identity checks. It pauses while hidden, asleep, covered by
+a full-screen page, during connection/firmware work, and during brewing, steam,
+flush and hot water. Operations retain the last display; afterwards it revalidates.
+Unknown/offline data does not imply zero or a green automatic state.
 
 After a shot, the change dialog appears only for a confirmed actual write associated
 with that shot. No change, insufficient evidence or a paused plugin can legitimately
@@ -242,7 +255,7 @@ preview, not a real device session. Documentation-only updates do not change the
 
 See [customization register](https://github.com/ethan-verse/liquid-aqua-skin/blob/feat/simplified-chinese/CUSTOMIZATIONS.zh-CN.md),
 [test guide](https://github.com/ethan-verse/liquid-aqua-skin/blob/feat/simplified-chinese/tools/test/README.md),
-[Chinese change history](docs/CHANGELOG.zh-CN.md) and [Releases](https://github.com/ethan-verse/liquid-aqua-skin/releases).
+[Chinese change history](docs/CHANGELOG.zh-CN.md), [UI/behaviour audit](docs/AUDIT-ui-changes.md) and [Releases](https://github.com/ethan-verse/liquid-aqua-skin/releases).
 Visual and functional checks use mocked gateways; do not read them as Android/BLE
 end-to-end acceptance. Credit for the original skin and upstream features belongs
 to SongPaul and the upstream contributors; this repository maintains the fork's own customizations.

@@ -14,7 +14,9 @@ function psPlugin(extra) {
 }
 function psAnswer(over) {
   var a = { version: 1,
-    surfaces: [{ id: 'flow-calibration', kind: 'tile-line', tile: 'temperature', text: '×0.835',
+    // Generic surface contract fixture; the actual AFC flow-calibration surface
+    // has moved to the meter and is tested separately below.
+    surfaces: [{ id: 'example-line', kind: 'tile-line', tile: 'temperature', text: '×0.835',
       title: 'Flow calibration', active: true,
       action: { type: 'open', view: 'calibration', presentation: 'overlay', fit: true, closeOnShot: true } }],
     live: { endpoint: 'changed' },
@@ -141,6 +143,17 @@ test('no plugin, a plugin that is off, or one that fails to answer draws nothing
         return loadPluginSurfaces().then(function () { T.eq(cell().hidden, true, 'failed read'); });
       });
     });
+  });
+});
+
+test('the actual AFC calibration line is not duplicated in the recipe, settings still open', function (T) {
+  var answer=psAnswer();answer.surfaces[0].id='flow-calibration';
+  return withPlugins([psPlugin()],{['skin:'+PS_ID]:answer},function(){
+    freeRow();return loadPluginSurfaces().then(function(){
+      T.eq(cell().hidden,true,'the original recipe calibration line is removed');
+      T.ok(!!_ps.by[PS_ID],'plugin metadata remains available');
+      return openPluginFromSettings(PS_ID,'Auto Flow Calibration');
+    }).then(function(){T.ok(!!_plOv,'AFC settings are still reachable');});
   });
 });
 

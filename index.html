@@ -10019,7 +10019,7 @@ function pauseSvgAnimations(on){
 // minute -- on the minute -- rather than once a second, and each tick also nudges
 // the lock to a new offset, which is the whole burn-in guard.
 var _sleepSettleT=null;
-function beginSleepUI(){ _asleep=true; if(typeof ESP_TIMING!=='undefined')ESP_TIMING.pause(); document.body.classList.add('asleep'); document.getElementById('lockScreen').classList.add('show'); syncWakeLock();
+function beginSleepUI(){ _asleep=true; if(typeof ESP_TIMING!=='undefined')ESP_TIMING.pause(); if(typeof AFC_METER!=='undefined')AFC_METER.pause(); document.body.classList.add('asleep'); document.getElementById('lockScreen').classList.add('show'); syncWakeLock();
   camPause(); ltStart();
   // The wave and the rest keep going for the length of the fade, so nothing
   // visibly stops while it is still on screen.
@@ -14525,6 +14525,7 @@ function psTile(tile){
   for(var k=0;k<kinds.length;k++) for(var i=0;i<_ps.order.length;i++){
     var r=_ps.by[_ps.order[i]]; if(!r) continue;
     for(var j=0;j<r.surfaces.length;j++){ var s=r.surfaces[j];
+      if(_ps.order[i]===AFC_ID&&s.id==='flow-calibration'&&s.tile==='temperature')continue;
       if(s.tile===tile&&s.kind===kinds[k]) return {plugin:_ps.order[i],s:s}; } }
   return null; }
 function psLabel(id){ return id===AFC_ID?t('afcShort'):((_ps.meta[id]&&_ps.meta[id].name)||id); }

@@ -8,6 +8,7 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
   const p=await browser.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'}),errors=[],reads=[];
   let value=1.05,status={plugin:{id:'auto-flow-cal.reaplugin'},enabled:true,calibrationWritesAllowed:true,target:{serial:'123'},machines:{'s:123':{}},profile:{title:'Test',mode:'auto'}};
   let hold=null,release=null;
+  let info={model:'DE1Pro',serialNumber:'123'},inventory=[{id:'de1',type:'machine',state:'connected',available:true}];
   const profile={title:'Test',target_weight:36,steps:[]};
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',async route=>{
@@ -16,6 +17,8 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
    if(u.pathname==='/api/v1/profiles')body=[{id:'test',profile,isDefault:true}];
    if(u.pathname==='/api/v1/workflow')body={profile,context:{targetDoseWeight:18,targetYield:36}};
    if(/\/(shots|beans|devices|plugins|grinders)$/.test(u.pathname))body=[];
+   if(u.pathname==='/api/v1/machine/info'){reads.push(route.request().method());body=info;}
+   if(u.pathname==='/api/v1/devices'){reads.push(route.request().method());body=inventory;}
    if(u.pathname==='/api/v1/machine/calibration'){
     reads.push(route.request().method());const captured=value;if(hold)await hold;body={flowMultiplier:captured};
    }
@@ -56,6 +59,42 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
   value=1.8;await refresh();
   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+80.0%'));
   assert.equal(await p.locator('#afcmNeedle').evaluate(e=>e.style.left),'95%');
+  // Cached reads do not establish automatic authority for another machine.
+  value=1.05;status.enabled=true;status.profile.mode='auto';info={model:'DE1Pro',serialNumber:'456'};
+  await refresh();await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading.includes('+5.0%'));
+  assert.equal(await p.locator('#afcMeter').getAttribute('data-auto'),'false','wrong target cannot light auto');
+  status.target.serial='456';await refresh();await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.auto==='true');
+  // Conflicting inventory clears the reading rather than guessing a machine.
+  inventory.push({...inventory[0],id:'other'});await refresh();
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading==='—');inventory.pop();
+  // Pause without requests or DOM paints; resume revalidates instead of reusing cache.
+  for(const setting of ['sleep','background','page','firmware','connection','phone','shot','steam','water','flush']){
+   const count=reads.length;
+   await p.evaluate(setting=>{
+    if(setting==='sleep'){_asleep=true;AFC_METER.pause();}
+    if(setting==='background')Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    if(setting==='page')_pageOpen=true;
+    if(setting==='firmware')_fwRunning=true;
+    if(setting==='connection')_connBusy='de1';
+    if(setting==='phone')document.body.classList.add('mobile-scan');
+    if(setting==='shot')state.shotRunning=true;
+    if(setting==='steam')state.steamRunning=true;
+    if(setting==='water')state.waterRunning=true;
+    if(setting==='flush')state.flushRunning=true;
+    window.__afcMutations=0;window.__afcObserver=new MutationObserver(ms=>__afcMutations+=ms.length);
+    __afcObserver.observe(document.getElementById('afcMeter'),{subtree:true,attributes:true,childList:true,characterData:true});
+    AFC_METER.refresh();AFC_METER.render();
+   },setting);
+   await p.waitForTimeout(80);assert.equal(reads.length,count,setting+' does not request calibration');
+   assert.equal(await p.evaluate(()=>__afcMutations),0,setting+' does not repaint hidden meter');
+   await p.evaluate(()=>{__afcObserver.disconnect();_asleep=false;_pageOpen=false;_fwRunning=false;_connBusy='';state.shotRunning=false;state.steamRunning=false;state.waterRunning=false;state.flushRunning=false;delete document.hidden;document.body.classList.remove('mobile-scan');AFC_METER.refresh();});
+   await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.auto==='true');
+  }
+  // A machine that changes during the physical read invalidates the bracket.
+  hold=new Promise(r=>release=r);await refresh();await p.waitForTimeout(100);
+  info={model:'DE1Pro',serialNumber:'789'};release();hold=null;
+  await p.waitForFunction(()=>document.getElementById('afcMeter').dataset.reading==='—');
+  info={model:'DE1Pro',serialNumber:'456'};
   // A late response for a previous profile must never populate the new profile.
   value=1.1;hold=new Promise(r=>release=r);await refresh();await p.waitForTimeout(100);
   await p.evaluate(()=>{curProfileObj={id:'new',profile:{title:'New',steps:[]}};AFC_METER.refresh();});
@@ -65,6 +104,6 @@ const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4186';
   assert.ok(await p.locator('#afcmNeedle').evaluate(e=>e.hasAttribute('hidden')));
   assert.ok(reads.length>0&&reads.every(m=>m==='GET'),'meter never writes');
   assert.deepEqual(errors,[]);
-  console.log('PASS AFC meter auto/manual/off, invalid data, out-of-range, late-profile response, disconnect and GET-only access');
+  console.log('PASS AFC meter modes, identity brackets, wrong target, pause/resume (10 display/control states), stale profile, range, disconnect and GET-only access');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
