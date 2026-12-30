@@ -3602,6 +3602,8 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 <link rel="stylesheet" href="retro-gauge-lighting.css">
 <script src="dot-numbers.js" defer></script>
 <script src="esp-timing.js" defer></script>
+<link rel="stylesheet" href="radio-calibration.css">
+<script src="afc-meter.js" defer></script>
 </head>
 <body>
 <div class="origin-banner" id="originBanner" role="alert" hidden></div>
@@ -3700,9 +3702,12 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="live-top">
         <div class="weight-row tap" id="weightTap" onclick="if(!event.target.closest('#wsConnect'))weightTap()" role="button" tabindex="0">
           <span class="ws-name" id="wsName"><i class="rd-dot" id="wsDot"></i><span class="ws-t" id="wsNameT"></span></span>
-          <button class="ws-connect scale-switch" id="wsConnect" onclick="event.stopPropagation();toggleBrewScale()" role="switch" aria-checked="false" aria-label="Connect scale"><span aria-hidden="true"></span></button>
           <span class="lt-val"><i class="dc-dot ws-wob" id="wsWob" aria-hidden="true" hidden></i><span class="weight-num zero" id="weightNum">0.0</span><span class="weight-unit">g</span></span>
         </div>
+        <button class="afc-meter" id="afcMeter" type="button" onclick="afcOpen()">
+          <span class="afcm-head"><span class="afcm-mode" id="afcmMode"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6A6.2 6.2 0 0 0 4 5.5L2.5 8M2.5 3v5H7M4.5 14A6.2 6.2 0 0 0 16 14.5l1.5-2.5M17.5 17v-5H13"/></svg><span id="afcmModeText">—</span></span><span class="afcm-reading" id="afcmReading">—</span></span>
+          <svg class="afcm-ruler" viewBox="0 0 200 29" preserveAspectRatio="none" aria-hidden="true"><g id="afcmTicks"></g><g class="afcm-labels"><text x="10" y="8">−20</text><text x="55" y="8">−10</text><text x="100" y="8">0</text><text x="145" y="8">+10</text><text x="190" y="8">+20%</text></g><g class="afcm-needle" id="afcmNeedle" hidden><path d="M0 11V28"/><circle cy="11" r="2"/></g></svg>
+        </button>
         <div class="timer-row" id="dualTimerRow">
           <span class="lt-ico" aria-hidden="true"><svg class="flat-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2"/></svg></span>
           <span class="esp-pen-box" id="espPenBox" hidden><span class="esp-time-label" data-i18n="espPenetration">Penetration</span><span class="timer-big" id="espPenTime">—</span></span>

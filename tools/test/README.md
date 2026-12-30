@@ -147,6 +147,12 @@ remains light. For a visual audit, run `hifi-audit.cjs` with Playwright availabl
 navigation and page exceptions. All API requests and WebSockets are synthetic.
 Screenshots and report are saved to `output/playwright/hifi-audit/`.
 
+`afc-meter.cjs` checks the read-only flow-multiplier deviation model.
+`afc-meter-browser.cjs` uses intercepted GET fixtures to verify automatic/manual/off
+status, missing data, out-of-range readings, profile-response races and disconnects.
+The meter does not change calibration or plugin modes. These preview checks use
+the same local server and Playwright environment as `hifi-audit.cjs`.
+
 `component-preview.cjs` (local port 4186) checks actual computed key shadows,
 compact/static versus equal-width/live numerals, unit sizes, label containment,
 tag shape, matching favourite/list key dimensions and flat clock SVG. It captures

@@ -13,6 +13,8 @@ CORE.push('hifi-finish.css');
 CORE.push('retro-gauge-lighting.css');
 CORE.push('dot-numbers-compact.woff');
 CORE.push('esp-timing.js');
+CORE.push('radio-calibration.css');
+CORE.push('afc-meter.js');
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // One at a time: several adds at once on the same cache fall over each
