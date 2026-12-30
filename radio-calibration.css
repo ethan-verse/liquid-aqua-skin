@@ -29,7 +29,9 @@ html body.night .app .afc-meter {--afcm-ink:#d5cbbb;--afcm-paper:#36332e;backgro
 .afcm-ruler {display:block;width:100%;height:30px;overflow:visible}
 .afcm-ruler .afcm-ticks {stroke:var(--afcm-ink);stroke-width:.7;opacity:.65}
 .afcm-ruler .afcm-zero {stroke-width:1.3;opacity:.9}
-.afcm-labels {fill:var(--afcm-ink);font-size:10px;font-weight:500;text-anchor:middle;font-family:ui-monospace,'Roboto Mono','DejaVu Sans Mono',monospace}
+.afcm-labels {fill:var(--afcm-ink);font-size:10px;font-weight:700;text-anchor:middle}
+/* Explicit small-label exception requested for this calibration window only. */
+.afcm-labels text {font-family:'Liquid Dot Numbers Heavy',ui-monospace,monospace!important;transform-box:fill-box;transform-origin:center;transform:scaleX(1.2)}
 /* The head lives outside the stretched SVG so it stays round at every width. */
 .afcm-pointer-track {position:absolute;inset:0 7px;pointer-events:none}
 .afcm-needle {position:absolute;top:52%;bottom:3%;width:1.6px;border-radius:1px;background:#e35c3f;transform:translateX(-50%)}
