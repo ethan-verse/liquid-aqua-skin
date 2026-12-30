@@ -46,6 +46,7 @@
   var auxiliary=['steam','hotWater','flush'].indexOf(c.machine)>=0||kind==='aux';
   var show=c.esp&&c.online&&!auxiliary,row=document.getElementById('dualTimerRow');if(!row)return;
   row.classList.toggle('esp-dual',show);
+  var live=row.closest('.live');if(live)live.classList.toggle('esp-layout',show);
   document.getElementById('espPenBox').hidden=!show;document.getElementById('espTotalLabel').hidden=!show;
   var mon=document.getElementById('monEspPen');if(mon)mon.hidden=!show;
   var title=t('espTimingWait');
